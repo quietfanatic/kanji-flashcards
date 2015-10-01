@@ -178,7 +178,7 @@ function update_display () {
             $("#kanji").html(def.kanji);
             $("#links-wwwjdic-kanji").val(def.kanji);
             $("#links-wiktionary").attr("href", "https://ja.wiktionary.org/wiki/" + def.kanji);
-            $("#links-tatoeba").attr("href", "http://tatoeba.org/eng/sentences/search?query=" + def.kanji + "&from=jpn&to=eng&orphans=");
+            $("#links-tatoeba").attr("href", "http://tatoeba.org/eng/sentences/search?query=" + def.kanji + "&from=jpn&to=eng&orphans=&sort=random");
             $("#on-yomi").html(def.onyomi);
             $("#kun-yomi").html(def.kunyomi);
             $("#nanori").html(def.nanori);
