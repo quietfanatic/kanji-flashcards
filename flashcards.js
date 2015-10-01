@@ -384,14 +384,15 @@ function initialize (data) {
         }
         meanings = span_join(meanings, ", ");
         var grade = grade_m == null ? 0 : parseInt(grade_m[0].slice(1));
-        var freq = freq_m == null ? -1 : parseInt(freq_m[0].slice(1));
+        var freq = freq_m == null ? (1.0/0.0) : parseInt(freq_m[0].slice(1));
         if (grade == 8) {  // Not kyouiku
              // We're just sorting the others by newspaper frequency.
-            if (freq < 790) grade = 7;
-            else if (freq < 1163) grade = 8;
-            else if (freq < 1441) grade = 9;
-            else if (freq < 1700) grade = 10;
-            else if (freq < 1957) grade = 11;
+             // These cutoffs are selected to put 188 in each grade.
+            if (freq < 1001) grade = 7;
+            else if (freq < 1304) grade = 8;
+            else if (freq < 1574) grade = 9;
+            else if (freq < 1822) grade = 10;
+            else if (freq < 2138) grade = 11;
             else grade = 12;
         }
 
