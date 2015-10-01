@@ -176,7 +176,9 @@ function update_display () {
             current = deck[deck_i];
             var def = dictionary[deck[deck_i]];
             $("#kanji").html(def.kanji);
-            $("#links-k-k, #links-s-k").val(def.kanji);
+            $("#links-wwwjdic-kanji").val(def.kanji);
+            $("#links-wiktionary").attr("href", "https://ja.wiktionary.org/wiki/" + def.kanji);
+            $("#links-tatoeba").attr("href", "http://tatoeba.org/eng/sentences/search?query=" + def.kanji + "&from=jpn&to=eng");
             $("#on-yomi").html(def.onyomi);
             $("#kun-yomi").html(def.kunyomi);
             $("#nanori").html(def.nanori);
