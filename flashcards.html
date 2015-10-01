@@ -33,6 +33,7 @@
                     <div><input type="checkbox" id="front-nanori" /> <label for="front-nanori">Kun-Yomi (names)</label></div>
                     <div><input type="checkbox" id="front-meanings" /> <label for="front-meanings">English meanings</label></div>
                     <div><input type="checkbox" id="front-notes" /> <label for="front-notes">Custom notes</label></div>
+                    <div><input type="checkbox" id="front-links" /> <label for="front-links">Extra links</label></div>
                 </div>
                 <div class="settings-half">
                     <div class="settings-label">Show on back:</div>
@@ -42,6 +43,7 @@
                     <div><input type="checkbox" id="back-nanori" /> <label for="back-nanori">Kun-Yomi (names)</label></div>
                     <div><input type="checkbox" id="back-meanings" checked /> <label for="back-meanings">English meanings</label></div>
                     <div><input type="checkbox" id="back-notes" /> <label for="back-notes">Custom notes</label></div>
+                    <div><input type="checkbox" id="back-links" /> <label for="back-links">Extra links</label></div>
                 </div>
             </div>
             <div id="settings-style">
@@ -80,6 +82,19 @@
         <div id="notes-box">
              <!-- Yes we are using rows and cols instead of CSS.  This is more precise. -->
             <textarea id="notes" rows="2" cols="12" spellcheck="false"></textarea>
+        </div>
+         <!-- All cargo-culted from WWWJDIC's website -->
+        <div id="links-box">
+            <form id="links-k" action="http://www.edrdg.org/cgi-bin/wwwjdic/wwwjdic?1D" method="POST" target="_blank">
+                <input type="hidden" name="kanjsel" value="X" />
+                <input type="hidden" id="links-k-k" name="ksrchkey" />
+                <a onClick="$(&quot;#links-k&quot;).submit()">WWWJDIC</a>
+            </form>
+            <form id="links-s" action="http://www.edrdg.org/cgi-bin/wwwjdic/wwwjdic?11" method="POST" target="_blank">
+                <input type="hidden" id="links-s-k" name="exsrchstr" />
+                <input type="hidden" name="exsrchnum" value="20" />
+                <a onClick="$(&quot;#links-s&quot;).submit()">Sentences</a>
+            </form>
         </div>
     </div>
     <div id="finished" class="hidden">

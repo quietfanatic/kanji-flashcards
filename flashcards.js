@@ -176,6 +176,7 @@ function update_display () {
             current = deck[deck_i];
             var def = dictionary[deck[deck_i]];
             $("#kanji").html(def.kanji);
+            $("#links-k-k, #links-s-k").val(def.kanji);
             $("#on-yomi").html(def.onyomi);
             $("#kun-yomi").html(def.kunyomi);
             $("#nanori").html(def.nanori);
@@ -200,6 +201,7 @@ function update_display () {
             show_if_checked("#nanori", "#front-nanori");
             show_if_checked("#meanings", "#front-meanings");
             show_if_checked("#notes-box", "#front-notes");
+            show_if_checked("#links-box", "#front-links");
             $("#buttons, #screen-areas").addClass("hidden");
             $("#screen").addClass("clickable");
         }
@@ -210,6 +212,7 @@ function update_display () {
             show_if_checked("#nanori", "#back-nanori");
             show_if_checked("#meanings", "#back-meanings");
             show_if_checked("#notes-box", "#back-notes");
+            show_if_checked("#links-box", "#back-links");
             $("#buttons, #screen-areas").removeClass("hidden");
             $("#screen").removeClass("clickable");
         }
@@ -292,6 +295,7 @@ function save_settings () {
         if ($("#front-nanori")[0].checked) front += " nanori";
         if ($("#front-meanings")[0].checked) front += " meanings";
         if ($("#front-notes")[0].checked) front += " notes";
+        if ($("#front-links")[0].checked) front += " links";
         localStorage.setItem("kanji-flashcards.show-front", front);
         var back = "";
         if ($("#back-kanji")[0].checked) back += " kanji";
@@ -300,6 +304,7 @@ function save_settings () {
         if ($("#back-nanori")[0].checked) back += " nanori";
         if ($("#back-meanings")[0].checked) back += " meanings";
         if ($("#back-notes")[0].checked) back += " notes";
+        if ($("#back-links")[0].checked) back += " links";
         localStorage.setItem("kanji-flashcards.show-back", back);
         var theme = $("#theme-select").val();
         localStorage.setItem("kanji-flashcards.theme", theme);
@@ -318,6 +323,7 @@ function load_settings () {
             $("#front-nanori")[0].checked = !!front.match(/\bnanori\b/);
             $("#front-meanings")[0].checked = !!front.match(/\bmeanings\b/);
             $("#front-notes")[0].checked = !!front.match(/\bnotes\b/);
+            $("#front-links")[0].checked = !!front.match(/\blinks\b/);
         }
         var back = localStorage.getItem("kanji-flashcards.show-back");
         if (back) {
@@ -327,6 +333,7 @@ function load_settings () {
             $("#back-nanori")[0].checked = !!back.match(/\bnanori\b/);
             $("#back-meanings")[0].checked = !!back.match(/\bmeanings\b/);
             $("#back-notes")[0].checked = !!back.match(/\bnotes\b/);
+            $("#back-links")[0].checked = !!back.match(/\blinks\b/);
         }
         var theme = localStorage.getItem("kanji-flashcards.theme");
         if (theme && valid_theme(theme)) {
@@ -539,10 +546,11 @@ function initialize (data) {
      // Set up event handlers
     $("#yes").click(yes);
     $("#no").click(no);
-     // Click anywhere except #control or #notes to flip
+     // Click anywhere to flip except near where other things can happen
     $("#screen").click(function(event){ if (!flipped) flip(); });
     $("#control").click(function(event){ event.stopPropagation(); });
     $("#notes-box").click(function(event){ event.stopPropagation(); });
+    $("#links-box").click(function(event){ event.stopPropagation(); });
      // Wire up everything in the settings
     $("#deck-builder").click(function(event){ event.stopPropagation(); });
     $("#new").click(start_deck_builder);
