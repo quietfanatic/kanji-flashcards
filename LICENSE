@@ -1,5 +1,12 @@
 This license applies to all files recorded in this repository.  It does NOT
-apply to any kanji dictionary files that may be in the same directory.
+apply to any kanji dictionary files that may be in the same directory.  If
+there are kanji dictionary files, they are probably from the KANJIDIC project
+(http://www.csse.monash.edu.au/~jwb/kanjidic.html), which is the property of the
+Electronic Dictionary Research and Development Group (http://www.edrdg.org/),
+and are probably used in conformance with the Group's licence
+(http://www.edrdg.org/edrdg/licence.html).
+
+-------------------------
 
 The MIT License (MIT)
 
@@ -22,4 +29,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
-
