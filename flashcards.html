@@ -88,10 +88,10 @@
             <form id="links-wwwjdic" action="http://www.edrdg.org/cgi-bin/wwwjdic/wwwjdic?1D" method="POST" target="_blank">
                 <input type="hidden" name="kanjsel" value="X" />
                 <input type="hidden" id="links-wwwjdic-kanji" name="ksrchkey" />
-                <a onClick="$(&quot;#links-wwwjdic&quot;).submit()"><img src="http://nihongo.monash.edu/wwwjdic.ico" alt="[WWWJDIC]"></a>
+                <a onClick="$(&quot;#links-wwwjdic&quot;).submit(); return false;" href="http://www.edrdg.org/cgi-bin/wwwjdic/wwwjdic?1D" title="WWWJDIC Kanji entry"><img src="http://nihongo.monash.edu/wwwjdic.ico" alt="[WWWJDIC]"></a>
             </form>
-            <a id="links-wiktionary" href="https://ja.wiktionary.org/wiki/" target="_blank"><img src="https://ja.wiktionary.org/static/favicon/piece.ico" alt="[Wiktionary]"></a>
-            <a id="links-tatoeba" href="http://tatoeba.org/eng/sentences/search?query=&from=jpn&to=eng&orphans=" target="_blank"><img src="http://tatoeba.org/favicon.ico" alt="[Tatoeba]"></a>
+            <a id="links-wiktionary" href="https://ja.wiktionary.org/wiki/" target="_blank" title="Wiktionary page"><img src="https://ja.wiktionary.org/static/favicon/piece.ico" alt="[Wiktionary]"></a>
+            <a id="links-tatoeba" href="http://tatoeba.org/eng/sentences/search?query=&from=jpn&to=eng&orphans=" target="_blank" title="Tatoeba example sentences"><img src="http://tatoeba.org/favicon.ico" alt="[Tatoeba]"></a>
         </div>
     </div>
     <div id="finished" class="hidden">
