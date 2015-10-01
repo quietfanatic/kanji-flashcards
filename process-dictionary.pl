@@ -12,6 +12,6 @@ for (<>) {
      # Select jouyou kanji
     / G[1-8] / or next;
      # Minify
-    s/ +(?:(?![GFT])[A-Za-z0-9.-]+(?=.*?[ぁ-ヺ])|$)//g;
+    s/ +(?:(?![GFT-])[A-Za-z0-9.-]+(?=.*?[ぁ-ヺ])|$)//g;
     print;
 }
