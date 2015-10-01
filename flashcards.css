@@ -193,6 +193,8 @@
     display: block;
     margin-left: auto;
     margin-right: auto;
+    width: 16em;
+    resize: both;
 }
 #links-box {
     cursor: auto;
