@@ -341,7 +341,7 @@ $(document).ready(function(){
     update_style();
     $("#status").text("Loading dictionary...");
     $.ajax({
-        url: "kanjidic.1-6",
+        url: "dictionary",
         mimeType: "text/plain; charset=UTF-8",
         dataType: "text",
         success: initialize,
@@ -361,6 +361,7 @@ function initialize (data) {
         var pre_names_m = line.match(/(?:(?! T1).)*/);
         var names_m = line.match(/ T[^{]*/);
         var grade_m = line.match(/\bG[0-9]+\b/);
+        var freq_m = line.match(/\bF[0-9]+\b/);
 
         var onyomi = span_join(line.match(/-?[ァ-ヺ][.ァ-ヺ]*-?/g), "　");
         var kunyomi = pre_names_m[0].match(/-?[ぁ-ゖ][.ぁ-ゖ]*-?/g);
@@ -382,10 +383,22 @@ function initialize (data) {
             }
         }
         meanings = span_join(meanings, ", ");
+        var grade = grade_m == null ? 0 : parseInt(grade_m[0].slice(1));
+        var freq = freq_m == null ? -1 : parseInt(freq_m[0].slice(1));
+        if (grade == 8) {  // Not kyouiku
+             // We're just sorting the others by newspaper frequency.
+            if (freq < 790) grade = 7;
+            else if (freq < 1163) grade = 8;
+            else if (freq < 1441) grade = 9;
+            else if (freq < 1700) grade = 10;
+            else if (freq < 1957) grade = 11;
+            else grade = 12;
+        }
 
         dictionary[line[0]] = {
             kanji: line[0],
-            grade: grade_m == null ? 0 : parseInt(grade_m[0].slice(1)),
+            grade: grade,
+            freq: freq,
             onyomi: onyomi,
             kunyomi: kunyomi,
             nanori: nanori,
@@ -396,6 +409,7 @@ function initialize (data) {
         dictionary[k] = {
             kanji: k,
             grade: -1,  // whataver, not actually used
+            freq: -1,
             onyomi: "",
             kunyomi: "",
             nanori: "",
@@ -406,6 +420,7 @@ function initialize (data) {
         dictionary[k] = {
             kanji: k,
             grade: -2,
+            freq: -1,
             onyomi: "",
             kunyomi: "",
             nanori: "",
@@ -422,7 +437,8 @@ function initialize (data) {
         individual += "<div>" + k + "</div>";
         count += 1;
     }
-    builder += template.replace(/Grade #/, "Hiragana").replace(/#/g, "hiragana").replace("0/0", "0/" + count).replace("仮", individual);
+    builder += template.replace(/Grade #/, "Hiragana").replace(/#/g, "hiragana")
+                       .replace("0/0", "0/" + count).replace("仮", individual);
      // katakana
     var individual = "";
     var count = 0;
@@ -430,9 +446,10 @@ function initialize (data) {
         individual += "<div>" + k + "</div>";
         count += 1;
     }
-    builder += template.replace(/Grade #/, "Katakana").replace(/#/g, "katakana").replace("0/0", "0/" + count).replace("仮", individual);
+    builder += template.replace(/Grade #/, "Katakana").replace(/#/g, "katakana")
+                       .replace("0/0", "0/" + count).replace("仮", individual);
      // grades
-    for (var i = 1; i <= 6; i++) {
+    for (var i = 1; i <= 12; i++) {
         var individual = "";
         var count = 0;
         for (var k in dictionary) {
@@ -441,7 +458,8 @@ function initialize (data) {
                 count += 1;
             }
         }
-        builder += template.replace(/#/g, i).replace("0/0", "0/" + count).replace("仮", individual);
+        builder += template.replace(/Grade #/, (i <= 6 ? "Kyouiku " : "Jouyou ") + i).replace(/#/g, i)
+                           .replace("0/0", "0/" + count).replace("仮", individual);
     }
     $("#grades").html(builder);
     function disable_create_if_empty () {

@@ -1,14 +1,19 @@
 
 Basic kanji flash cards web application.
 
+A usable copy is at http://wall.org/~lewis/kanji-flashcards/flashcards.html
+
 Uses KANJIDIC from http://www.csse.monash.edu.au/~jwb/kanjidic.html
-To install, please download the KANJIDIC file from that website and process it with
+To install locally, please download the KANJIDIC file from that website and
+process it with this command (on UNIX-like systems):
 
-    gunzip -c kanjidic.gz | iconv -f euc-jp -t utf-8 > kanjidic.utf-8
-    grep -E ' G[1-6] ' kanjidic.utf-8 > kanjidic.1-6
+    gunzip -c kanjidic.gz | iconv -f euc-jp -t utf-8 | perl process-dictionary.pl > dictionary
 
-You can further minify the file with
+Then point your browser to flashcards.html and you should be set.
 
-    perl -pi.bak -e 's/ +(?:(?![GT])[A-Za-z0-9.-]+(?=.*?[ぁ-ヺ])|$)//g' kanjidic.1-6
+The cards are separated into hiragana, katakana, kyouiku 1-6, and jouyou 7-12.
+The kyouiku kanji are in the standard grade order as taught in Japanese
+elementary school.  The rest are sorted by approximate newspaper frequency.
 
-taking it from 300k to 90k.
+I think that's all you should need to know to use this app.  I hope the
+settings and import/export functionality are all self-explanatory.
