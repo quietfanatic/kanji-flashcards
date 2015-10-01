@@ -58,6 +58,7 @@ function flip () {
 function yes () {
     if (deck_builder) return;
     if (!flipped) return true;
+    save_notes(deck[correct.length + incorrect.length]);
     correct += deck[correct.length + incorrect.length];
     show_tutorial = false;
     save_deck();
@@ -67,6 +68,7 @@ function yes () {
 function no () {
     if (deck_builder) return;
     if (!flipped) return true;
+    save_notes(deck[correct.length + incorrect.length]);
     incorrect += deck[correct.length + incorrect.length];
     show_tutorial = false;
     save_deck();
@@ -178,6 +180,7 @@ function update_display () {
             $("#kun-yomi").html(def.kunyomi);
             $("#nanori").html(def.nanori);
             $("#meanings").html(def.meanings);
+            load_notes(def.kanji);
         }
         if (show_tutorial) {
             if (!flipped)
@@ -196,6 +199,7 @@ function update_display () {
             show_if_checked("#kun-yomi", "#front-kun-yomi");
             show_if_checked("#nanori", "#front-nanori");
             show_if_checked("#meanings", "#front-meanings");
+            show_if_checked("#notes-box", "#front-notes");
             $("#buttons, #screen-areas").addClass("hidden");
             $("#screen").addClass("clickable");
         }
@@ -205,6 +209,7 @@ function update_display () {
             show_if_checked("#kun-yomi", "#back-kun-yomi");
             show_if_checked("#nanori", "#back-nanori");
             show_if_checked("#meanings", "#back-meanings");
+            show_if_checked("#notes-box", "#back-notes");
             $("#buttons, #screen-areas").removeClass("hidden");
             $("#screen").removeClass("clickable");
         }
@@ -260,6 +265,23 @@ function load_deck () {
         create_deck();
     }
 }
+function save_notes (kanji) {
+    if (window.localStorage) {
+        if ($("#notes").val().length > 0) {
+            window.localStorage.setItem("kanji-flashcards.notes." + kanji, $("#notes").val());
+        }
+        else {
+            window.localStorage.removeItem("kanji-flashcards.notes." + kanji);
+        }
+    }
+}
+function load_notes (kanji) {
+    if (window.localStorage) {
+        var notes = window.localStorage.getItem("kanji-flashcards.notes." + kanji);
+        if (notes) $("#notes").val(notes);
+        else $("#notes").val("");
+    }
+}
 
 function save_settings () {
     if (window.localStorage) {
@@ -269,6 +291,7 @@ function save_settings () {
         if ($("#front-kun-yomi")[0].checked) front += " kun-yomi";
         if ($("#front-nanori")[0].checked) front += " nanori";
         if ($("#front-meanings")[0].checked) front += " meanings";
+        if ($("#front-notes")[0].checked) front += " notes";
         localStorage.setItem("kanji-flashcards.show-front", front);
         var back = "";
         if ($("#back-kanji")[0].checked) back += " kanji";
@@ -276,6 +299,7 @@ function save_settings () {
         if ($("#back-kun-yomi")[0].checked) back += " kun-yomi";
         if ($("#back-nanori")[0].checked) back += " nanori";
         if ($("#back-meanings")[0].checked) back += " meanings";
+        if ($("#back-notes")[0].checked) back += " notes";
         localStorage.setItem("kanji-flashcards.show-back", back);
         var theme = $("#theme-select").val();
         localStorage.setItem("kanji-flashcards.theme", theme);
@@ -293,6 +317,7 @@ function load_settings () {
             $("#front-kun-yomi")[0].checked = !!front.match(/\bkun-yomi\b/);
             $("#front-nanori")[0].checked = !!front.match(/\bnanori\b/);
             $("#front-meanings")[0].checked = !!front.match(/\bmeanings\b/);
+            $("#front-notes")[0].checked = !!front.match(/\bnotes\b/);
         }
         var back = localStorage.getItem("kanji-flashcards.show-back");
         if (back) {
@@ -301,6 +326,7 @@ function load_settings () {
             $("#back-kun-yomi")[0].checked = !!back.match(/\bkun-yomi\b/);
             $("#back-nanori")[0].checked = !!back.match(/\bnanori\b/);
             $("#back-meanings")[0].checked = !!back.match(/\bmeanings\b/);
+            $("#back-notes")[0].checked = !!back.match(/\bnotes\b/);
         }
         var theme = localStorage.getItem("kanji-flashcards.theme");
         if (theme && valid_theme(theme)) {
@@ -513,9 +539,10 @@ function initialize (data) {
      // Set up event handlers
     $("#yes").click(yes);
     $("#no").click(no);
-     // Click anywhere except #control to flip
+     // Click anywhere except #control or #notes to flip
     $("#screen").click(function(event){ if (!flipped) flip(); });
     $("#control").click(function(event){ event.stopPropagation(); });
+    $("#notes-box").click(function(event){ event.stopPropagation(); });
      // Wire up everything in the settings
     $("#deck-builder").click(function(event){ event.stopPropagation(); });
     $("#new").click(start_deck_builder);
@@ -544,6 +571,8 @@ function initialize (data) {
             no();
         }
     });
+     // Don't react to keypresses while typing notes
+    $("#notes").keydown(function(event){ event.stopPropagation(); });
     load_deck();
     draw();
 }

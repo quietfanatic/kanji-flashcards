@@ -32,6 +32,7 @@
                     <div><input type="checkbox" id="front-kun-yomi" /> <label for="front-kun-yomi">Kun-Yomi</label></div>
                     <div><input type="checkbox" id="front-nanori" /> <label for="front-nanori">Kun-Yomi (names)</label></div>
                     <div><input type="checkbox" id="front-meanings" /> <label for="front-meanings">English meanings</label></div>
+                    <div><input type="checkbox" id="front-notes" /> <label for="front-notes">Custom notes</label></div>
                 </div>
                 <div class="settings-half">
                     <div class="settings-label">Show on back:</div>
@@ -40,6 +41,7 @@
                     <div><input type="checkbox" id="back-kun-yomi" checked /> <label for="back-kun-yomi">Kun-Yomi</label></div>
                     <div><input type="checkbox" id="back-nanori" /> <label for="back-nanori">Kun-Yomi (names)</label></div>
                     <div><input type="checkbox" id="back-meanings" checked /> <label for="back-meanings">English meanings</label></div>
+                    <div><input type="checkbox" id="back-notes" /> <label for="back-notes">Custom notes</label></div>
                 </div>
             </div>
             <div id="settings-style">
@@ -75,6 +77,10 @@
         <div id="kun-yomi" class="card-field jp"></div>
         <div id="nanori" class="card-field jp"></div>
         <div id="meanings" class="card-field"></div>
+        <div id="notes-box">
+             <!-- Yes we are using rows and cols instead of CSS.  This is more precise. -->
+            <textarea id="notes" rows="2" cols="12" spellcheck="false"></textarea>
+        </div>
     </div>
     <div id="finished" class="hidden">
         <div id="finished-buttons">
