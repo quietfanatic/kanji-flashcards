@@ -82,6 +82,8 @@
 #control-label {
     cursor: pointer;
     float: right;
+    margin: -1em;
+    padding: 1em;
 }
 #control-label:before {
     content: "Show ";
