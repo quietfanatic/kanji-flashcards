@@ -4,7 +4,7 @@
 .theme-deepforest {
     background-color: #0b0800;
     color: #f7fff7;
-    font-family: "Georgie", "Droid Serif", "Bitstream Charter", serif;
+    font-family: "Georgia", "Droid Serif", "Bitstream Charter", serif;
 }
 .theme-deepforest a {
     color: #6fff4f;
@@ -112,7 +112,7 @@ input[type=checkbox] {
 }
 #control-body > button {
     margin: 0.4em;
-    width: 7.5em;
+    min-width: 7.5em;
 }
 #settings-undo {
     float: right;
@@ -257,7 +257,7 @@ input[type=checkbox] {
 #finished button {
     margin-left: 0.4em;
     margin-right: 0.4em;
-    width: 7.4em;
+    min-width: 7.5em;
 }
 .finished-half {
     display: inline-block;
@@ -293,6 +293,7 @@ input[type=checkbox] {
 }
 #deck-builder > button {
     margin: 1em;
+    min-width: 5em;
 }
 .hide-db-section {
     display: none;
