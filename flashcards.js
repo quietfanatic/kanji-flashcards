@@ -14,12 +14,12 @@ var old_correct = "";  // Keep these to make the user proud
 var flipped = false;  // Currently not saved in localStorage.  TODO: make it be.
 
 var show_tutorial = true;
-
+var study_mode = false;
 var deck_builder = false;
 
 ///// Actions /////
 
-function create_deck () {
+function create_deck (study) {
     original_deck = "";
      // Search deck builder for all selected kanji
     var selected = $(".grade-select > div.use");
@@ -32,6 +32,15 @@ function create_deck () {
     incorrect = "";
     old_correct = "";
     save_deck();
+    if (study) {
+        study_mode = true;
+        show_tutorial = true;
+    }
+    else {
+        if (study_mode)
+            show_tutorial = true;
+        study_mode = false;
+    }
     draw();
 }
 
@@ -49,6 +58,20 @@ function draw () {  // As in draw a card, not as in draw a picture
     if (deck_builder) return;
     flipped = false;
     update_display();
+}
+
+function study_next () {
+    if (deck_builder) return;
+    if (correct.length < deck.length - 1) {
+        save_notes(deck[correct.length]);
+        correct += deck[correct.length];
+        save_deck();
+        show_tutorial = false;
+        draw();
+    }
+    else {
+        start_deck_builder();
+    }
 }
 
 function flip () {
@@ -146,12 +169,14 @@ var current = "";
 
 function update_display () {
     function show_if_checked (elem, check) {
-        if ($(check)[0].checked) {
-            $(elem).removeClass("hidden");
+        var checks = $(check);
+        for (var i = 0; i < checks.length; i++) {
+            if ($(check)[i].checked) {
+                $(elem).removeClass("hidden");
+                return;
+            }
         }
-        else {
-            $(elem).addClass("hidden");
-        }
+        $(elem).addClass("hidden");
     }
     var deck_i = correct.length + incorrect.length;
     if (deck_builder) {  // Show deck builder
@@ -193,7 +218,9 @@ function update_display () {
             load_notes(def.kanji);
         }
         if (show_tutorial) {
-            if (!flipped)
+            if (study_mode)
+                $("#status").text("Study mode: click anywhere to show the next card.").removeClass("hidden");
+            else if (!flipped)
                 $("#status").text("Make a guess and click anywhere to check the answer.").removeClass("hidden");
             else {
                 $("#status").text("Was your guess correct?").removeClass("hidden");
@@ -203,7 +230,18 @@ function update_display () {
             $("#status").text("").addClass("hidden");
         }
          // Select which fields are visible
-        if (!flipped) {  // front
+        if (study_mode) {
+            show_if_checked("#kanji-outer", "#front-kanji, #back-kanji");
+            show_if_checked("#on-yomi", "#front-on-yomi, #back-on-yomi");
+            show_if_checked("#kun-yomi", "#front-kun-yomi, #back-kun-yomi");
+            show_if_checked("#nanori", "#front-nanori, #back-nanori");
+            show_if_checked("#meanings", "#front-meanings, #back-meanings");
+            show_if_checked("#notes-box", "#front-notes, #back-notes");
+            show_if_checked("#links-box", "#front-links, #back-links");
+            $("#buttons, #screen-areas").addClass("hidden");
+            $("#screen").addClass("clickable");
+        }
+        else if (!flipped) {  // front
             show_if_checked("#kanji-outer", "#front-kanji");
             show_if_checked("#on-yomi", "#front-on-yomi");
             show_if_checked("#kun-yomi", "#front-kun-yomi");
@@ -513,10 +551,12 @@ function initialize (data) {
         for (var i = 0; i < checks.length; i++) {
             if (checks[i].checked) {
                 $("#deck-create")[0].disabled = false;
+                $("#deck-study")[0].disabled = false;
                 return;
             }
         }
         $("#deck-create")[0].disabled = true;
+        $("#deck-study")[0].disabled = true;
     }
     $(".grade-select > div").click(function (event) {
         var self = event.currentTarget;
@@ -559,7 +599,14 @@ function initialize (data) {
     $("#yes").click(yes);
     $("#no").click(no);
      // Click anywhere to flip except near where other things can happen
-    $("#screen").click(function(event){ if (!flipped) flip(); });
+    $("#screen").click(function(event){
+        if (study_mode) {
+            study_next();
+        }
+        else {
+            if (!flipped) flip();
+        }
+    });
     $("#control").click(function(event){ event.stopPropagation(); });
     $("#notes-box").click(function(event){ event.stopPropagation(); });
     $("#links-box").click(function(event){ event.stopPropagation(); });
@@ -575,6 +622,10 @@ function initialize (data) {
     $("#deck-create").click(function(){
         stop_deck_builder();
         create_deck();
+    });
+    $("#deck-study").click(function(){
+        stop_deck_builder();
+        create_deck(true);
     });
     $("#deck-cancel").click(stop_deck_builder);
     $("#import").click(import_deck);
