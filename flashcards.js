@@ -7,8 +7,9 @@ var dictionary = {};  // keyed by kanji
 
 var original_deck = "";  // Deck as first created, unshuffled
 var deck = "";  // Current deck, shuffled
-var correct = "";  // Keep these to make the user proud
-var incorrect = "";  // Preserve for the next shuffle
+var correct = "";
+var incorrect = "";
+var old_correct = "";  // Keep these to make the user proud
  // Deck is indexed by correct.length + incorrect.length :)
 var flipped = false;  // Currently not saved in localStorage.  TODO: make it be.
 
@@ -29,6 +30,7 @@ function create_deck () {
     deck = shuffle(original_deck.split("")).join("");
     correct = "";
     incorrect = "";
+    old_correct = "";
     save_deck();
     draw();
 }
@@ -90,6 +92,7 @@ function undo () {
 function continue_ () {
     if (deck_builder) return;
     deck = shuffle(incorrect.split("")).join("");
+    old_correct += correct;
     correct = "";
     incorrect = "";
     save_deck();
@@ -102,6 +105,7 @@ function start_over () {
     deck = shuffle(original_deck.split("")).join("");
     correct = "";
     incorrect = "";
+    old_correct = "";
     save_deck();
     draw();
     return false;
@@ -165,8 +169,9 @@ function update_display () {
         $("#status").html("おつかれさまでした！").removeClass("hidden");
         $("#incorrect-label").text("✕ " + incorrect.length);
         $("#incorrect").text(incorrect);
-        $("#correct-label").text("〇 " + correct.length);
+        $("#correct-label").text("〇 " + correct.length + " (" + (correct.length + old_correct.length) + ")");
         $("#correct").text(correct);
+        $("#old-correct").text(old_correct);
         $("#continue")[0].disabled = incorrect.length == 0;  // No sense continuing with an empty deck
     }
     else {  // Show card
@@ -226,10 +231,11 @@ function update_display () {
     else {
         $("#undo").text("Can't undo")[0].disabled = true;
     }
-    if (deck_i < deck.length)
-        $("#count").text((deck_i + 1) + "/" + deck.length);
-    else
-        $("#count").text(deck.length + "/" + deck.length);
+    var count_text = (deck_i < deck.length ? (deck_i + 1) : deck.length)
+    count_text += " / " + deck.length;
+    if (deck.length < original_deck.length)
+        count_text += " / " + original_deck.length;
+    $("#count").text(count_text);
 }
 
 
@@ -241,6 +247,7 @@ function save_deck () {
         localStorage.setItem("kanji-flashcards.deck", deck);
         localStorage.setItem("kanji-flashcards.correct", correct);
         localStorage.setItem("kanji-flashcards.incorrect", incorrect);
+        localStorage.setItem("kanji-flashcards.old_correct", old_correct);
          // Old version stuff
         localStorage.removeItem("kanji-flashcards.n_correct");
         localStorage.removeItem("kanji-flashcards.deck_size");
@@ -249,11 +256,12 @@ function save_deck () {
 function load_deck () {
     if (window.localStorage && window.localStorage.getItem("kanji-flashcards.original_deck")) {
          // Not bothering to validate the stored deck.
-         // If the user messes with it, they get what they get.
+         // If you manage to mess with it, you get what you get.
         original_deck = window.localStorage.getItem("kanji-flashcards.original_deck");
         deck = window.localStorage.getItem("kanji-flashcards.deck");
         correct = window.localStorage.getItem("kanji-flashcards.correct");
         incorrect = window.localStorage.getItem("kanji-flashcards.incorrect");
+        old_correct = window.localStorage.getItem("kanji-flashcards.old_correct");
          // Set up the deck builder how it was last time (more or less)
         var in_original_deck = {};
         for (var i = 0; i < original_deck.length; i++) {

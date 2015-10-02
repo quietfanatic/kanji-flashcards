@@ -263,12 +263,17 @@
     margin-bottom: 1em;
     vertical-align: top;
 }
-#correct, #incorrect {
+#correct, #incorrect, #old-correct {
     margin-left: 0.4em;
     margin-right: 0.4em;
     margin-top: 0.2em;
+    margin-bottom: 0.2em;
     font-size: 150%;
     letter-spacing: 0.1em;
+}
+#old-correct {
+    padding-top: 0.2em;
+    border-top: 1px solid;
 }
 
 #deck-builder {
