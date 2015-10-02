@@ -55,6 +55,9 @@
 .okurigana:before {
     content: ".";
 }
+input[type=checkbox] {
+    vertical-align: middle;
+}
  /* Control block */
 #control {
     width: 32em;
@@ -302,6 +305,8 @@
 }
 .db-title {
     float: left;
+    width: 8em;
+    text-align: left;
 }
 #import-section .db-title {
     margin-left: 1.6em;

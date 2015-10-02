@@ -576,7 +576,7 @@ function initialize (data) {
                 num += 1;
             }
         }
-        $("#grade-" + grade + "-count").text(num + "/" + den);
+        $("#grade-" + grade + "-count").text(num + " / " + den);
         $("#use-grade-" + grade)[0].checked = (num > 0);
         disable_create_if_empty();
     });
@@ -585,11 +585,11 @@ function initialize (data) {
         var grade = self.id.match(/^use-grade-(.*)$/)[1];
         var individuals = $("#grade-" + grade + "-select > div");
         if (self.checked) {
-            $("#grade-" + grade + "-count").text(individuals.length + "/" + individuals.length);
+            $("#grade-" + grade + "-count").text(individuals.length + " / " + individuals.length);
             individuals.attr("class", "use");
         }
         else {
-            $("#grade-" + grade + "-count").text("0/" + individuals.length);
+            $("#grade-" + grade + "-count").text("0 / " + individuals.length);
             individuals.attr("class", "");
         }
         disable_create_if_empty();
