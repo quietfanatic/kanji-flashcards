@@ -31,7 +31,6 @@ function create_deck (study) {
     correct = "";
     incorrect = "";
     old_correct = "";
-    save_deck();
     if (study) {
         study_mode = true;
         show_tutorial = true;
@@ -41,6 +40,7 @@ function create_deck (study) {
             show_tutorial = true;
         study_mode = false;
     }
+    save_deck();
     draw();
 }
 
@@ -288,6 +288,7 @@ function save_deck () {
         localStorage.setItem("kanji-flashcards.correct", correct);
         localStorage.setItem("kanji-flashcards.incorrect", incorrect);
         localStorage.setItem("kanji-flashcards.old_correct", old_correct);
+        localStorage.setItem("kanji-flashcards.study_mode", study_mode);
          // Old version stuff
         localStorage.removeItem("kanji-flashcards.n_correct");
         localStorage.removeItem("kanji-flashcards.deck_size");
@@ -302,6 +303,7 @@ function load_deck () {
         correct = window.localStorage.getItem("kanji-flashcards.correct");
         incorrect = window.localStorage.getItem("kanji-flashcards.incorrect");
         old_correct = window.localStorage.getItem("kanji-flashcards.old_correct");
+        study_mode = window.localStorage.getItem("kanji-flashcards.study_mode") == "true";
          // Set up the deck builder how it was last time (more or less)
         var in_original_deck = {};
         for (var i = 0; i < original_deck.length; i++) {
