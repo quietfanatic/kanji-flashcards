@@ -169,7 +169,9 @@ function update_display () {
         $("#status").html("おつかれさまでした！").removeClass("hidden");
         $("#incorrect-label").text("✕ " + incorrect.length);
         $("#incorrect").text(incorrect);
-        $("#correct-label").text("〇 " + correct.length + " (" + (correct.length + old_correct.length) + ")");
+        var correct_count = "〇 " + correct.length;
+        if (old_correct.length > 0) correct_count += " (" + (correct.length + old_correct.length) + ")";
+        $("#correct-label").text(correct_count);
         $("#correct").text(correct);
         $("#old-correct").text(old_correct);
         $("#continue")[0].disabled = incorrect.length == 0;  // No sense continuing with an empty deck
@@ -234,7 +236,7 @@ function update_display () {
     var count_text = (deck_i < deck.length ? (deck_i + 1) : deck.length)
     count_text += " / " + deck.length;
     if (deck.length < original_deck.length)
-        count_text += " / " + original_deck.length;
+        count_text += " (" + original_deck.length + ")";
     $("#count").text(count_text);
 }
 
