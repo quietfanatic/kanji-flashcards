@@ -533,7 +533,7 @@ function initialize (data) {
         count += 1;
     }
     builder += template.replace(/Grade #/, "Katakana").replace(/#/g, "katakana")
-                       .replace("0/0", "0/" + count).replace("仮", individual);
+                       .replace("0 / 0", "0 / " + count).replace("仮", individual);
      // grades
     for (var i = 1; i <= 12; i++) {
         var individual = "";
@@ -545,7 +545,7 @@ function initialize (data) {
             }
         }
         builder += template.replace(/Grade #/, (i <= 6 ? "Kyouiku " : "Jouyou ") + i).replace(/#/g, i)
-                           .replace("0/0", "0/" + count).replace("仮", individual);
+                           .replace("0 / 0", "0 / " + count).replace("仮", individual);
     }
     $("#grades").html(builder);
     function disable_create_if_empty () {
