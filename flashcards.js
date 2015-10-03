@@ -523,7 +523,7 @@ function initialize (data) {
     }
     builder += template.replace(/Grade #/, "Hiragana").replace(/#/g, "hiragana")
                        .replace("Select kanji", "Select kana")
-                       .replace("0/0", "0/" + count).replace("仮", individual);
+                       .replace("0 / 0", "0 / " + count).replace("仮", individual);
      // katakana
     var individual = "";
     var count = 0;
