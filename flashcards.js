@@ -455,7 +455,6 @@ function initialize (data) {
         var pre_names_m = line.match(/(?:(?! T1).)*/);
         var names_m = line.match(/ T[^{]*/);
         var grade_m = line.match(/\bG[0-9]+\b/);
-        var freq_m = line.match(/\bF[0-9]+\b/);
 
         var onyomi = span_join(line.match(/-?[ァ-ヺ][.ァ-ヺ]*-?/g), "　");
         var kunyomi = pre_names_m[0].match(/-?[ぁ-ゖ][.ぁ-ゖ]*-?/g);
@@ -478,22 +477,10 @@ function initialize (data) {
         }
         meanings = span_join(meanings, ", ");
         var grade = grade_m == null ? 0 : parseInt(grade_m[0].slice(1));
-        var freq = freq_m == null ? (1.0/0.0) : parseInt(freq_m[0].slice(1));
-        if (grade == 8) {  // Not kyouiku
-             // We're just sorting the others by newspaper frequency.
-             // These cutoffs are selected to put 188 in each grade.
-            if (freq < 1001) grade = 7;
-            else if (freq < 1304) grade = 8;
-            else if (freq < 1574) grade = 9;
-            else if (freq < 1822) grade = 10;
-            else if (freq < 2138) grade = 11;
-            else grade = 12;
-        }
 
         dictionary[line[0]] = {
             kanji: line[0],
             grade: grade,
-            freq: freq,
             onyomi: onyomi,
             kunyomi: kunyomi,
             nanori: nanori,
@@ -503,8 +490,7 @@ function initialize (data) {
     for (var k in hiragana) {
         dictionary[k] = {
             kanji: k,
-            grade: -1,  // whataver, not actually used
-            freq: -1,
+            grade: -2,  // whataver, not actually used
             onyomi: "",
             kunyomi: "",
             nanori: "",
@@ -514,8 +500,7 @@ function initialize (data) {
     for (var k in katakana) {
         dictionary[k] = {
             kanji: k,
-            grade: -2,
-            freq: -1,
+            grade: -1,
             onyomi: "",
             kunyomi: "",
             nanori: "",

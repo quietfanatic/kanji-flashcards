@@ -1,0 +1,21 @@
+#!/usr/bin/perl
+use strict;
+use warnings;
+my %f;
+binmode STDOUT, ':utf8';
+binmode STDERR, ':utf8';
+open my $D, '<:utf8', 'dictionary';
+while (<$D>) {
+    next unless /^(.) G8/;
+    $f{$1} = 0;
+};
+open my $E, '<:utf8', 'examples.utf-8';
+while (<$E>) {
+    next unless /^A:/;
+    for (split '', $_) {
+        $f{$_}++ if exists $f{$_}
+    }
+};
+print "$_->[1] => $_->[0]\n" for sort {
+    $b->[0] <=> $a->[0] || $a->[1] cmp $b->[1]
+} map [$f{$_}, $_], keys %f;
