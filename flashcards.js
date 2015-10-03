@@ -549,12 +549,16 @@ function initialize (data) {
         for (var i = 0; i < checks.length; i++) {
             if (checks[i].checked) {
                 $("#deck-create")[0].disabled = false;
+                $("#deck-create-label").removeClass("aclickable");
                 $("#deck-study")[0].disabled = false;
+                $("#deck-study-label").removeClass("aclickable");
                 return;
             }
         }
         $("#deck-create")[0].disabled = true;
+        $("#deck-create-label").addClass("aclickable");
         $("#deck-study")[0].disabled = true;
+        $("#deck-study-label").addClass("aclickable");
     }
     $(".grade-select > div").click(function (event) {
         var self = event.currentTarget;
