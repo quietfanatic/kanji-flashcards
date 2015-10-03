@@ -67,6 +67,7 @@ label.aclickable, label.aclickable > * {
 input[type=checkbox] {
     vertical-align: middle;
 }
+
  /* Control block */
 #control {
     width: 32em;
@@ -268,16 +269,18 @@ input[type=checkbox] {
 }
 #buttons button {
     font-size: 400%;
-    margin-top: 0.6em;
+    margin-top: 1em;
     width: 1.4em;
     height: 1.4em;
     cursor: pointer;
 }
 #no {
     float: left;
+    margin-left: 0.1em;
 }
 #yes {
     float: right;
+    margin-right: 0.1em;
 }
  /* Finish screen */
 #finished {
