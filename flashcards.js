@@ -179,14 +179,14 @@ function update_display () {
         $("#card, #finished").addClass("hidden");
         $("#deck-builder").removeClass("hidden");
         $("#buttons, #screen-areas").addClass("hidden");
-        $("#screen").removeClass("clickable");
+        $("#screen").addClass("hidden");
         $("#status").addClass("hidden");
     }
     else if (deck_i == deck.length) {  // Show finished screen
         $("#card, #deck-builder").addClass("hidden");
         $("#finished").removeClass("hidden");
         $("#buttons, #screen-areas").addClass("hidden");
-        $("#screen").removeClass("clickable");
+        $("#screen").addClass("hidden");
         $("#status").html("おつかれさまでした！").removeClass("hidden");
         $("#incorrect-label").text("✕ " + incorrect.length);
         $("#incorrect").text(incorrect);
@@ -221,14 +221,17 @@ function update_display () {
             load_notes(def.kanji);
         }
         if (show_tutorial && !study_mode) {
-            if (!flipped)
-                $("#status").text("Make a guess and click the screen to check the answer.").removeClass("hidden");
+            if (!flipped) {
+                $("#status").text("Make a guess and tap the screen to check the answer.").removeClass("hidden");
+                $("#bottom-status").addClass("hidden");
+            }
             else {
-                $("#status").text("Was your guess correct?").removeClass("hidden");
+                $("#status").text("Was your guess correct?  Tap a button to go to the next card.").removeClass("hidden");
+                $("#bottom-status").removeClass("hidden");
             }
         }
         else {
-            $("#status").text("").addClass("hidden");
+            $("#status, #bottom-status").text("").addClass("hidden");
         }
          // Select which fields are visible
         if (study_mode) {
@@ -240,9 +243,9 @@ function update_display () {
             show_if_checked("#notes-box", "#front-notes, #back-notes");
             show_if_checked("#links-box", "#front-links, #back-links");
             $("#buttons, #screen-areas").removeClass("hidden");
-            $("#yes").text(deck_i == deck.length - 1 ? "▪" : "▸");
-            $("#no").text(deck_i == 0 ? "▪" : "◂");
-            $("#screen").removeClass("clickable");
+            $("#yes").text(deck_i == deck.length - 1 ? "◻" : "▷");
+            $("#no").text(deck_i == 0 ? "◻" : "◁");
+            $("#screen").addClass("hidden");
         }
         else if (!flipped) {  // front
             show_if_checked("#kanji-outer", "#front-kanji");
@@ -253,7 +256,7 @@ function update_display () {
             show_if_checked("#notes-box", "#front-notes");
             show_if_checked("#links-box", "#front-links");
             $("#buttons, #screen-areas").addClass("hidden");
-            $("#screen").addClass("clickable");
+            $("#screen").removeClass("hidden");
         }
         else {  // back
             show_if_checked("#kanji-outer", "#back-kanji");
@@ -264,7 +267,9 @@ function update_display () {
             show_if_checked("#notes-box", "#back-notes");
             show_if_checked("#links-box", "#back-links");
             $("#buttons, #screen-areas").removeClass("hidden");
-            $("#screen").removeClass("clickable");
+            $("#yes").text("〇");
+            $("#no").text("✕");
+            $("#screen").addClass("hidden");
         }
     }
     if (deck_i != 0 && !study_mode) {
@@ -596,13 +601,9 @@ function initialize (data) {
      // Set up event handlers
     $("#yes").click(yes);
     $("#no").click(no);
-     // Click anywhere to flip except near where other things can happen
     $("#screen").click(function(event){
         if (!study_mode && !flipped) flip();
     });
-    $("#control").click(function(event){ event.stopPropagation(); });
-    $("#notes-box").click(function(event){ event.stopPropagation(); });
-    $("#links-box").click(function(event){ event.stopPropagation(); });
      // Wire up everything in the settings
     $("#deck-builder").click(function(event){ event.stopPropagation(); });
     $("#new").click(start_deck_builder);

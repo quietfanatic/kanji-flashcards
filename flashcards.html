@@ -13,137 +13,142 @@
 </head>
 <body>
 
-<div id="screen">
-    <div id="control">
-        <input type="checkbox" id="control-hider" />
-        <div id="control-header">
-            <span id="title">Kanji Flashcards</span>
-            <span id="count">0 / 0</span>
-            <label for="control-hider" id="control-label">settings</label>
-        </div>
-        <div id="control-body">
-            <label><button id="new">New deck...</button></label>
-            <label id="undo-label"><button id="undo" disabled>Can't undo</button></label>
-            <div id="settings-show">
-                <div class="settings-half">
-                    <div class="settings-label">Show on front:</div>
-                    <label><input type="checkbox" id="front-kanji" checked /> Kanji</label>
-                    <label><input type="checkbox" id="front-on-yomi" /> On-Yomi</label>
-                    <label><input type="checkbox" id="front-kun-yomi" /> Kun-Yomi</label>
-                    <label><input type="checkbox" id="front-nanori" /> Kun-Yomi (names)</label>
-                    <label><input type="checkbox" id="front-meanings" /> English meanings</label>
-                    <label><input type="checkbox" id="front-notes" /> Custom notes</label>
-                    <label><input type="checkbox" id="front-links" /> Extra links</label>
-                </div>
-                <div class="settings-half">
-                    <div class="settings-label">Show on back:</div>
-                    <label><input type="checkbox" id="back-kanji" checked /> Kanji</label>
-                    <label><input type="checkbox" id="back-on-yomi" checked /> On-Yomi</label>
-                    <label><input type="checkbox" id="back-kun-yomi" checked /> Kun-Yomi</label>
-                    <label><input type="checkbox" id="back-nanori" /> Kun-Yomi (names)</label>
-                    <label><input type="checkbox" id="back-meanings" checked /> English meanings</label>
-                    <label><input type="checkbox" id="back-notes" /> Custom notes</label>
-                    <label><input type="checkbox" id="back-links" checked /> Extra links</label>
-                </div>
+<div id="control">
+    <input type="checkbox" id="control-hider" />
+    <div id="control-header">
+        <span id="title">Kanji Flashcards</span>
+        <span id="count">0 / 0</span>
+        <label for="control-hider" id="control-label">settings</label>
+    </div>
+    <div id="control-body">
+        <label><button id="new">New deck...</button></label>
+        <label id="undo-label"><button id="undo" disabled>Can't undo</button></label>
+        <div id="settings-show">
+            <div class="settings-half">
+                <div class="settings-label">Show on front:</div>
+                <label><input type="checkbox" id="front-kanji" checked /> Kanji</label>
+                <label><input type="checkbox" id="front-on-yomi" /> On-Yomi</label>
+                <label><input type="checkbox" id="front-kun-yomi" /> Kun-Yomi</label>
+                <label><input type="checkbox" id="front-nanori" /> Kun-Yomi (names)</label>
+                <label><input type="checkbox" id="front-meanings" /> English meanings</label>
+                <label><input type="checkbox" id="front-notes" /> Custom notes</label>
+                <label><input type="checkbox" id="front-links" /> Extra links</label>
             </div>
-            <div id="settings-style">
-                <div class="settings-half">
-                    <label>Theme: <select id="theme-select">
-                        <option value="deepforest">Deepforest</option>
-                        <option value="paper">Paper</option>
-                    </select></label>
-                </div>
-                <div class="settings-half">
-                    <label>Font: <select id="font-select">
-                        <option value="gothic">Gothic</option>
-                        <option value="mincho">Mincho</option>
-                    </select></label>
-                </div>
-            </div>
-            <div id="acknowledgements">
-                This app uses the <a href="http://www.csse.monash.edu.au/~jwb/kanjidic.html">KANJIDIC</a> dictionary file, which is the property of the <a href="http://www.edrdg.org/">Electronic Dictionary Research and Development Group</a>, and is used in conformance with the Group's <a href="http://www.edrdg.org/edrdg/licence.html">licence</a>.
+            <div class="settings-half">
+                <div class="settings-label">Show on back:</div>
+                <label><input type="checkbox" id="back-kanji" checked /> Kanji</label>
+                <label><input type="checkbox" id="back-on-yomi" checked /> On-Yomi</label>
+                <label><input type="checkbox" id="back-kun-yomi" checked /> Kun-Yomi</label>
+                <label><input type="checkbox" id="back-nanori" /> Kun-Yomi (names)</label>
+                <label><input type="checkbox" id="back-meanings" checked /> English meanings</label>
+                <label><input type="checkbox" id="back-notes" /> Custom notes</label>
+                <label><input type="checkbox" id="back-links" checked /> Extra links</label>
             </div>
         </div>
-    </div>
-    <div id="status">
-        <noscript>
-        This page requires javascript to do anything remotely interesting.
-        </noscript>
-    </div>
-    <div id="card" class="hidden">
-        <div id="buttons" class="hidden">
-            <button id="no">✕</button> <button id="yes">〇</button>
-        </div>
-        <div id="kanji-outer" class="jp"><span class="select-barrier">　</span><span id="kanji"></span><span class="select-barrier">　</span></div>
-        <div id="on-yomi" class="card-field jp"></div>
-        <div id="kun-yomi" class="card-field jp"></div>
-        <div id="nanori" class="card-field jp"></div>
-        <div id="meanings" class="card-field"></div>
-        <div id="notes-box">
-             <!-- Yes we are using rows for the height and CSS for the width.  Deal. -->
-            <textarea id="notes" rows="2" spellcheck="false"></textarea>
-        </div>
-         <!-- All cargo-culted from WWWJDIC's website -->
-        <div id="links-box">
-            <form id="links-wwwjdic" action="http://www.edrdg.org/cgi-bin/wwwjdic/wwwjdic?1D" method="POST" target="_blank">
-                <input type="hidden" name="kanjsel" value="X" />
-                <input type="hidden" id="links-wwwjdic-kanji" name="ksrchkey" />
-                <a onClick="$(&quot;#links-wwwjdic&quot;).submit(); return false" title="WWWJDIC Kanji entry"><img src="http://nihongo.monash.edu/wwwjdic.ico" alt="[WWWJDIC]"></a>
-            </form>
-            <a id="links-wiktionary" href="https://ja.wiktionary.org/wiki/" target="_blank" title="Wiktionary page"><img src="https://ja.wiktionary.org/static/favicon/piece.ico" alt="[Wiktionary]"></a>
-            <a id="links-tatoeba" href="http://tatoeba.org/eng/sentences/search?query=&from=jpn&to=eng&orphans=&sort=random" target="_blank" title="Tatoeba example sentences"><img src="http://tatoeba.org/favicon.ico" alt="[Tatoeba]"></a>
-        </div>
-    </div>
-    <div id="finished" class="hidden">
-        <div id="finished-buttons">
-            <label id="continue-label"><button id="continue">Continue</button>
-            <label><button id="start-over">Start over</button>
-            <label><button id="finished-new">New deck...</button>
-        </div>
-        <div class="finished-half">
-            <div id="incorrect-label">✕</div>
-            <div id="incorrect"></div>
-        </div>
-        <div class="finished-half">
-            <div id="correct-label">〇</div>
-            <div id="correct"></div>
-            <div id="old-correct"></div>
-        </div>
-    </div>
-    <div id="deck-builder" class="hidden">
-        <label><button id="deck-cancel">Cancel</button></label>
-        <label id="deck-create-label"><button id="deck-create">Start</button></label>
-        <label id="deck-study-label"><button id="deck-study">Study</button></label>
-        <div id="grades">
-            <input type="checkbox" class="hide-db-section" id="hide-grade-#" />
-            <div class="db-section">
-                <div class="db-header">
-                    <label class="db-title"><input type="checkbox" class="use-grade" id="use-grade-#" /> Grade #</label>
-                    <div class="db-count" id="grade-#-count">0 / 0</div>
-                    <label class="db-label" for="hide-grade-#">Select kanji</label>
-                </div>
-                <div class="db-body grade-select jp" id="grade-#-select">仮</div>
+        <div id="settings-style">
+            <div class="settings-half">
+                <label>Theme: <select id="theme-select">
+                    <option value="deepforest">Deepforest</option>
+                    <option value="paper">Paper</option>
+                </select></label>
+            </div>
+            <div class="settings-half">
+                <label>Font: <select id="font-select">
+                    <option value="gothic">Gothic</option>
+                    <option value="mincho">Mincho</option>
+                </select></label>
             </div>
         </div>
-        <input type="checkbox" class="hide-db-section" id="hide-import" />
-        <div class="db-section" id="import-section">
+        <div id="acknowledgements">
+            This app uses the <a href="http://www.csse.monash.edu.au/~jwb/kanjidic.html">KANJIDIC</a> dictionary file, which is the property of the <a href="http://www.edrdg.org/">Electronic Dictionary Research and Development Group</a>, and is used in conformance with the Group's <a href="http://www.edrdg.org/edrdg/licence.html">licence</a>.
+        </div>
+    </div>
+</div>
+<div id="status">
+    <noscript>
+    This page requires javascript to do anything remotely interesting.
+    </noscript>
+</div>
+<div id="card" class="hidden">
+    <div id="buttons" class="hidden">
+        <button id="no">✕</button> <button id="yes">〇</button>
+    </div>
+    <div id="kanji-outer" class="jp"><span class="select-barrier">　</span><span id="kanji"></span><span class="select-barrier">　</span></div>
+    <div id="on-yomi" class="card-field jp"></div>
+    <div id="kun-yomi" class="card-field jp"></div>
+    <div id="nanori" class="card-field jp"></div>
+    <div id="meanings" class="card-field"></div>
+</div>
+<div id="notes-box" class="hidden">
+     <!-- Yes we are using rows for the height and CSS for the width.  Deal. -->
+    <textarea id="notes" rows="2" spellcheck="false"></textarea>
+</div>
+ <!-- All cargo-culted from WWWJDIC's website -->
+<div id="links-box" class="hidden">
+    <form id="links-wwwjdic" action="http://www.edrdg.org/cgi-bin/wwwjdic/wwwjdic?1D" method="POST" target="_blank">
+        <input type="hidden" name="kanjsel" value="X" />
+        <input type="hidden" id="links-wwwjdic-kanji" name="ksrchkey" />
+        <a onClick="$(&quot;#links-wwwjdic&quot;).submit(); return false" title="WWWJDIC Kanji entry"><img src="http://nihongo.monash.edu/wwwjdic.ico" alt="[WWWJDIC]"></a>
+    </form>
+    <a id="links-wiktionary" href="https://ja.wiktionary.org/wiki/" target="_blank" title="Wiktionary page"><img src="https://ja.wiktionary.org/static/favicon/piece.ico" alt="[Wiktionary]"></a>
+    <a id="links-tatoeba" href="http://tatoeba.org/eng/sentences/search?query=&from=jpn&to=eng&orphans=&sort=random" target="_blank" title="Tatoeba example sentences"><img src="http://tatoeba.org/favicon.ico" alt="[Tatoeba]"></a>
+</div>
+<div id="bottom-status" class="hidden">
+    (Or you can tap on the left or right down here.)<br>
+    <span class="bottom-symbol">✕</span>
+    <span id="bottom-divider"></span>
+    <span class="bottom-symbol">〇</span>
+</div>
+<div id="finished" class="hidden">
+    <div id="finished-buttons">
+        <label id="continue-label"><button id="continue">Continue</button>
+        <label><button id="start-over">Start over</button>
+        <label><button id="finished-new">New deck...</button>
+    </div>
+    <div class="finished-half">
+        <div id="incorrect-label">✕</div>
+        <div id="incorrect"></div>
+    </div>
+    <div class="finished-half">
+        <div id="correct-label">〇</div>
+        <div id="correct"></div>
+        <div id="old-correct"></div>
+    </div>
+</div>
+<div id="deck-builder" class="hidden">
+    <label><button id="deck-cancel">Cancel</button></label>
+    <label id="deck-create-label"><button id="deck-create">Start</button></label>
+    <label id="deck-study-label"><button id="deck-study">Study</button></label>
+    <div id="grades">
+        <input type="checkbox" class="hide-db-section" id="hide-grade-#" />
+        <div class="db-section">
             <div class="db-header">
-                <div class="db-title">Import</div>
-                <label class="db-label" for="hide-import">Text input</label>
+                <label class="db-title"><input type="checkbox" class="use-grade" id="use-grade-#" /> Grade #</label>
+                <div class="db-count" id="grade-#-count">0 / 0</div>
+                <label class="db-label" for="hide-grade-#">Select kanji</label>
             </div>
-            <div class="db-body">
-                <div id="import-buttons">
-                    <label><button id="import">▲ Import</button></label>
-                    <label><button id="export">Export ▼</button></label>
-                </div>
-                <textarea id="import-text" spellcheck="false"></textarea>
-            </div>
+            <div class="db-body grade-select jp" id="grade-#-select">仮</div>
         </div>
     </div>
-    <div id="screen-areas">
-        <label id="screen-left" for="no"></label>
-        <label id="screen-right" for="yes"></label>
+    <input type="checkbox" class="hide-db-section" id="hide-import" />
+    <div class="db-section" id="import-section">
+        <div class="db-header">
+            <div class="db-title">Import</div>
+            <label class="db-label" for="hide-import">Text input</label>
+        </div>
+        <div class="db-body">
+            <div id="import-buttons">
+                <label><button id="import">▲ Import</button></label>
+                <label><button id="export">Export ▼</button></label>
+            </div>
+            <textarea id="import-text" spellcheck="false"></textarea>
+        </div>
     </div>
+</div>
+<div id="screen" class="clickable"></div>
+<div id="screen-areas">
+    <label id="screen-left" for="no"></label>
+    <label id="screen-right" for="yes"></label>
 </div>
 
 

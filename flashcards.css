@@ -1,4 +1,13 @@
 
+ /* z-indexes
+    1: bottom-status
+    2: screen-left, screen-right
+    3: card, status
+    4: screen
+    5: control
+    6: notes, links
+ */
+
  /* Wrapper */
 .theme-paper { } /* Just all default HTML colors */
 .theme-deepforest {
@@ -21,18 +30,13 @@
     text-decoration: underline;
     color: #ffbf6f;
 }
-#screen {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    top: 0.4em;
+body {
+    margin: 0;
     padding: 0.4em;
-    padding-top: 0;
-    z-index: -2;
+    text-align: center;
+    font-size: 16px;
 }
-#main {
-}
+
  /* Misc */
 .hidden {
     display: none;
@@ -67,6 +71,8 @@ input[type=checkbox] {
     border-top: 1px solid;
     border-bottom: 1px solid;
     cursor: auto;
+    position: relative;
+    z-index: 5;
 }
 #control-hider {
     display: none;
@@ -88,7 +94,6 @@ input[type=checkbox] {
     float: right;
     margin: -1em;
     padding: 1em;
-    z-index: -1;
     min-width: 8em;
     text-align: right;
 }
@@ -152,23 +157,47 @@ input[type=checkbox] {
     margin-right: 0.2em;
 }
 #acknowledgements {
-    margin-top: 0.4em;
+    margin-top: 1em;
     font-size: 70%;
     font-style: italic;
+    max-height: 8em;
 }
 
- /* Main body */
+ /* Status, tutorial */
 #status {
-    margin: 1em;
-    text-align: center;
     font-style: italic;
+    position: relative;
+    z-index: 3;
+    padding: 1em;
+    max-height: 4em;  /* Disable Android Chrome font boosting */
 }
+#bottom-status {
+    font-style: italic;
+    position: relative;
+    z-index: 1;
+    padding: 0.5em;
+}
+.bottom-symbol {
+    display: inline-block;
+    font-style: normal;
+    font-size: 200%;
+    width: 4em;
+    vertical-align: middle;
+}
+#bottom-divider {
+    display: inline-block;
+    margin-top: 0.5em;
+    height: 5em;
+    width: 0;
+    border-left: 1px dashed;
+    vertical-align: middle;
+}
+ /* Card */
 #card {
     width: 32em;
-    margin-top: 0;
-    margin-left: auto;
-    margin-right: auto;
-    margin-bottom: 1em;
+    margin: auto;
+    position: relative;
+    z-index: 3;
 }
 #kanji-outer {
     text-align: center;
@@ -191,7 +220,6 @@ input[type=checkbox] {
 .card-field {
     padding: 0.2em;
     font-size: 200%;
-    text-align: center;
 }
 .card-field:empty {
     padding: 0em;
@@ -200,9 +228,12 @@ input[type=checkbox] {
     white-space: pre;
 }
 #notes-box {
+    position: relative;
+    z-index: 6;
+    width: 32em;
+    margin: auto;
+    padding: 0.5em;
     cursor: auto;
-    margin-top: 1em;
-    margin-bottom: 0.5em;
 }
 #notes {
     display: block;
@@ -212,8 +243,11 @@ input[type=checkbox] {
     resize: both;
 }
 #links-box {
+    position: relative;
+    z-index: 6;
+    width: 32em;
+    margin: auto;
     cursor: auto;
-    text-align: center;
 }
 #links-box form {
     display: inline;
@@ -230,7 +264,7 @@ input[type=checkbox] {
 }
 #buttons button {
     font-size: 400%;
-    margin-top: 1em;
+    margin-top: 0.6em;
     width: 1.4em;
     height: 1.4em;
     cursor: pointer;
@@ -241,22 +275,7 @@ input[type=checkbox] {
 #yes {
     float: right;
 }
-
-#screen-left, #screen-right {
-    display: block;
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 50%;
-    z-index: -1;
-}
-#screen-left {
-    left: 0;
-}
-#screen-right {
-    right: 0;
-}
-
+ /* Finish screen */
 #finished {
     width: 32em;
     margin-top: 0;
@@ -292,7 +311,7 @@ input[type=checkbox] {
 #old-correct:empty {
     border-top: none;
 }
-
+ /* Deck Builder */
 #deck-builder {
     width: 32em;
     margin-top: 0;
@@ -387,3 +406,26 @@ input[type=checkbox] {
     margin-bottom: 0.5em;
 }
 
+ /* Screen-wide click areas */
+#screen {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: 3.5em;  /* Dodge Android Chrome's ambiguity-zoom with #control-label */
+    z-index: 4;
+}
+#screen-left, #screen-right {
+    display: block;
+    position: absolute;
+    top: 3.5em;
+    bottom: 0;
+    width: 50%;
+    z-index: 2;
+}
+#screen-left {
+    left: 0;
+}
+#screen-right {
+    right: 0;
+}
