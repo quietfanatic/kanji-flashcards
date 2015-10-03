@@ -471,7 +471,7 @@ function initialize (data) {
 
         var nanori = names_m == null ? null : names_m[0].match(/-?[ぁ-ゖ][.ぁ-ゖ]*-?/g);
         nanori = span_join(nanori, " ");
-        if (nanori != "") nanori = "（" + nanori + "）";
+        if (nanori != "") nanori = "(" + nanori + ")";
 
         var meanings = line.match(/\{[^}]+\}/g);
         if (meanings != null) {
