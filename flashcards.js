@@ -31,15 +31,7 @@ function create_deck (study) {
     correct = "";
     incorrect = "";
     old_correct = "";
-    if (study) {
-        study_mode = true;
-        show_tutorial = true;
-    }
-    else {
-        if (study_mode)
-            show_tutorial = true;
-        study_mode = false;
-    }
+    study_mode = study;
     save_deck();
     draw();
 }
@@ -60,20 +52,6 @@ function draw () {  // As in draw a card, not as in draw a picture
     update_display();
 }
 
-function study_next () {
-    if (deck_builder) return;
-    if (correct.length < deck.length - 1) {
-        save_notes(deck[correct.length]);
-        correct += deck[correct.length];
-        save_deck();
-        show_tutorial = false;
-        draw();
-    }
-    else {
-        start_deck_builder();
-    }
-}
-
 function flip () {
     if (deck_builder) return;
     flipped = true;
@@ -82,7 +60,18 @@ function flip () {
 
 function yes () {
     if (deck_builder) return;
-    if (!flipped) return true;
+    if (!study_mode && !flipped) return true;
+    if (study_mode) {
+        if (correct.length == deck.length - 1) {
+            start_deck_builder();
+            return false;
+        }
+        save_notes(deck[correct.length]);
+        correct += deck[correct.length];
+        save_deck();
+        draw();
+        return false;
+    }
     save_notes(deck[correct.length + incorrect.length]);
     correct += deck[correct.length + incorrect.length];
     show_tutorial = false;
@@ -92,6 +81,13 @@ function yes () {
 }
 function no () {
     if (deck_builder) return;
+    if (study_mode) {
+        if (correct.length == 0) {
+            start_deck_builder();
+            return false;
+        }
+        return undo();
+    }
     if (!flipped) return true;
     save_notes(deck[correct.length + incorrect.length]);
     incorrect += deck[correct.length + incorrect.length];
@@ -224,11 +220,9 @@ function update_display () {
             $("#meanings").html(def.meanings);
             load_notes(def.kanji);
         }
-        if (show_tutorial) {
-            if (study_mode)
-                $("#status").text("Study mode: click anywhere to show the next card.").removeClass("hidden");
-            else if (!flipped)
-                $("#status").text("Make a guess and click anywhere to check the answer.").removeClass("hidden");
+        if (show_tutorial && !study_mode) {
+            if (!flipped)
+                $("#status").text("Make a guess and click the screen to check the answer.").removeClass("hidden");
             else {
                 $("#status").text("Was your guess correct?").removeClass("hidden");
             }
@@ -245,8 +239,10 @@ function update_display () {
             show_if_checked("#meanings", "#front-meanings, #back-meanings");
             show_if_checked("#notes-box", "#front-notes, #back-notes");
             show_if_checked("#links-box", "#front-links, #back-links");
-            $("#buttons, #screen-areas").addClass("hidden");
-            $("#screen").addClass("clickable");
+            $("#buttons, #screen-areas").removeClass("hidden");
+            $("#yes").text(deck_i == deck.length - 1 ? "▪" : "▸");
+            $("#no").text(deck_i == 0 ? "▪" : "◂");
+            $("#screen").removeClass("clickable");
         }
         else if (!flipped) {  // front
             show_if_checked("#kanji-outer", "#front-kanji");
@@ -271,7 +267,7 @@ function update_display () {
             $("#screen").removeClass("clickable");
         }
     }
-    if (deck_i != 0) {
+    if (deck_i != 0 && !study_mode) {
         var symbol = correct[correct.length-1] == deck[deck_i-1] ? "〇" : "✕";
         $("#undo").text("Undo " + symbol + " " + deck[deck_i-1])[0].disabled = false;
         $("#undo-label").removeClass("aclickable");
@@ -602,12 +598,7 @@ function initialize (data) {
     $("#no").click(no);
      // Click anywhere to flip except near where other things can happen
     $("#screen").click(function(event){
-        if (study_mode) {
-            study_next();
-        }
-        else {
-            if (!flipped) flip();
-        }
+        if (!study_mode && !flipped) flip();
     });
     $("#control").click(function(event){ event.stopPropagation(); });
     $("#notes-box").click(function(event){ event.stopPropagation(); });
