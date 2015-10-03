@@ -124,13 +124,11 @@ input[type=checkbox] {
     padding: 1em;
     padding-top: 0.5em;
     padding-bottom: 0.5em;
+    vertical-align: middle;
 }
 #control-body > label > button {
     min-width: 7.5em;
-}
-#settings-undo {
-    float: right;
-    margin-top: 1em;
+    height: 2em;
 }
 #settings-show {
     clear: both;
@@ -155,6 +153,8 @@ input[type=checkbox] {
 }
 #settings-style select {
     margin-right: 0.2em;
+    height: 2em;
+    vertical-align: middle;
 }
 #acknowledgements {
     margin-top: 1em;
@@ -288,6 +288,7 @@ input[type=checkbox] {
     margin-left: 0.4em;
     margin-right: 0.4em;
     min-width: 7.5em;
+    height: 2em;
 }
 .finished-half {
     display: inline-block;
@@ -327,6 +328,7 @@ input[type=checkbox] {
 }
 #deck-builder > label > button {
     min-width: 5em;
+    height: 2em;
 }
 .hide-db-section {
     display: none;
@@ -399,6 +401,9 @@ input[type=checkbox] {
     padding: 1em;
     margin-top: -1em;
     padding-bottom: 0.5em;
+}
+#import-buttons > label > button {
+    height: 2em;
 }
 #import-text {
     width: 31em;
