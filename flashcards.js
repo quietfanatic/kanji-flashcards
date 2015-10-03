@@ -533,6 +533,7 @@ function initialize (data) {
         count += 1;
     }
     builder += template.replace(/Grade #/, "Hiragana").replace(/#/g, "hiragana")
+                       .replace("Select kanji", "Select kana")
                        .replace("0/0", "0/" + count).replace("仮", individual);
      // katakana
     var individual = "";
@@ -542,6 +543,7 @@ function initialize (data) {
         count += 1;
     }
     builder += template.replace(/Grade #/, "Katakana").replace(/#/g, "katakana")
+                       .replace("Select kanji", "Select kana")
                        .replace("0 / 0", "0 / " + count).replace("仮", individual);
      // grades
     for (var i = 1; i <= 12; i++) {
