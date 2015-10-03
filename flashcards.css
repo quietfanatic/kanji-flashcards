@@ -41,7 +41,7 @@
     display: block;
     visibility: hidden;
 }
-.clickable, label:not(.aclickable) {
+.clickable, label:not(.aclickable), label:not(.aclickable) > button {
     cursor: pointer;
 }
 .aclickable {
