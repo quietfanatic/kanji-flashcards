@@ -41,10 +41,10 @@
     display: block;
     visibility: hidden;
 }
-.clickable, label, label > button {
+.clickable, label, label > * {
     cursor: pointer;
 }
-label.aclickable, label.aclickable > button {
+label.aclickable, label.aclickable > * {
     cursor: auto;
 }
 .okurigana {
