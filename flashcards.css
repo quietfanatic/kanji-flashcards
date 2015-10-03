@@ -64,9 +64,6 @@ label.aclickable, label.aclickable > * {
 .theme-deepforest .okurigana {
     color: #909890;
 }
-.okurigana:before {
-    content: ".";
-}
 input[type=checkbox] {
     vertical-align: middle;
 }

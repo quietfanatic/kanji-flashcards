@@ -464,7 +464,7 @@ function initialize (data) {
         var kunyomi = pre_names_m[0].match(/-?[ぁ-ゖ][.ぁ-ゖ]*-?/g);
         if (kunyomi != null) {
             for (var j = 0; j < kunyomi.length; j++) {
-                kunyomi[j] = kunyomi[j].replace(/\.(.*)$/, "<span class=\"okurigana\">$1</span>");
+                kunyomi[j] = kunyomi[j].replace(/\.(.*)$/, "<span class=\"okurigana\">.$1</span>");
             }
         }
         kunyomi = span_join(kunyomi, " ");
