@@ -16,6 +16,7 @@ var flipped = false;  // Currently not saved in localStorage.  TODO: make it be.
 var show_tutorial = true;
 var study_mode = false;
 var deck_builder = false;
+var keyboard_tutorial = 0;
 
 ///// Actions /////
 
@@ -55,12 +56,14 @@ function draw () {  // As in draw a card, not as in draw a picture
 function flip () {
     if (deck_builder || study_mode || flipped) return;
     flipped = true;
+    if (keyboard_tutorial == 1) keyboard_tutorial = 2;
     update_display();
 }
 
 function yes () {
     if (deck_builder) return;
     if (!study_mode && !flipped) return true;
+    $("#yes").blur();
     if (study_mode) {
         if (correct.length == deck.length - 1) {
             start_deck_builder();
@@ -75,12 +78,14 @@ function yes () {
     save_notes(deck[correct.length + incorrect.length]);
     correct += deck[correct.length + incorrect.length];
     show_tutorial = false;
+    if (keyboard_tutorial == 1) keyboard_tutorial = 2;
     save_deck();
     draw();
     return false;  // Prevent click from cascading to flip()
 }
 function no () {
     if (deck_builder) return;
+    $("#no").blur();
     if (study_mode) {
         if (correct.length == 0) {
             start_deck_builder();
@@ -92,6 +97,7 @@ function no () {
     save_notes(deck[correct.length + incorrect.length]);
     incorrect += deck[correct.length + incorrect.length];
     show_tutorial = false;
+    if (keyboard_tutorial == 1) keyboard_tutorial = 2;
     save_deck();
     draw();
     return false;
@@ -231,6 +237,10 @@ function update_display () {
                 $("#status").text("Was your guess correct?  Tap a button to go to the next card.").removeClass("hidden");
                 $("#bottom-status").removeClass("hidden");
             }
+        }
+        else if (keyboard_tutorial) {
+            $("#status").text("").addClass("hidden");
+            $("#bottom-status").html("-- Keyboard Shortcuts --<br>Space, Enter : Flip card<br>C, Y, O : Correct<br>E, N, X : Incorrect").removeClass("hidden");
         }
         else {
             $("#status, #bottom-status").text("").addClass("hidden");
@@ -633,9 +643,13 @@ function initialize (data) {
         else if (e.which == 69 || e.which == 78 || e.which == 88) {
             no();
         }
+        if (keyboard_tutorial == 0 && !show_tutorial) {
+            keyboard_tutorial = 1;
+            update_display();
+        }
     });
-     // Don't react to keypresses while typing notes
-    $("#notes").keydown(function(event){ event.stopPropagation(); });
+     // Don't react to keypresses while typing other places
+    $("#notes, #deck-builder").keydown(function(event){ event.stopPropagation(); });
     load_deck();
     draw();
 }
