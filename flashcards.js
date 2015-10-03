@@ -53,7 +53,7 @@ function draw () {  // As in draw a card, not as in draw a picture
 }
 
 function flip () {
-    if (deck_builder) return;
+    if (deck_builder || study_mode || flipped) return;
     flipped = true;
     update_display();
 }
@@ -180,6 +180,7 @@ function update_display () {
         $("#deck-builder").removeClass("hidden");
         $("#buttons, #screen-areas").addClass("hidden");
         $("#screen").addClass("hidden");
+        $("#yes, #no, #screen").off("click");
         $("#status").addClass("hidden");
     }
     else if (deck_i == deck.length) {  // Show finished screen
@@ -187,6 +188,7 @@ function update_display () {
         $("#finished").removeClass("hidden");
         $("#buttons, #screen-areas").addClass("hidden");
         $("#screen").addClass("hidden");
+        $("#yes, #no, #screen").off("click");
         $("#status").html("おつかれさまでした！").removeClass("hidden");
         $("#incorrect-label").text("✕ " + incorrect.length);
         $("#incorrect").text(incorrect);
@@ -243,9 +245,9 @@ function update_display () {
             show_if_checked("#notes-box", "#front-notes, #back-notes");
             show_if_checked("#links-box", "#front-links, #back-links");
             $("#buttons, #screen-areas").removeClass("hidden");
-            $("#yes").text(deck_i == deck.length - 1 ? "◻" : "▷");
-            $("#no").text(deck_i == 0 ? "◻" : "◁");
-            $("#screen").addClass("hidden");
+            $("#yes").off("click").click(yes).text(deck_i == deck.length - 1 ? "◻" : "▷");
+            $("#no").off("click").click(no).text(deck_i == 0 ? "◻" : "◁");
+            $("#screen").off("click").addClass("hidden");
         }
         else if (!flipped) {  // front
             show_if_checked("#kanji-outer", "#front-kanji");
@@ -256,7 +258,8 @@ function update_display () {
             show_if_checked("#notes-box", "#front-notes");
             show_if_checked("#links-box", "#front-links");
             $("#buttons, #screen-areas").addClass("hidden");
-            $("#screen").removeClass("hidden");
+            $("#yes, #no").off("click");
+            $("#screen").off("click").click(flip).removeClass("hidden");
         }
         else {  // back
             show_if_checked("#kanji-outer", "#back-kanji");
@@ -267,9 +270,9 @@ function update_display () {
             show_if_checked("#notes-box", "#back-notes");
             show_if_checked("#links-box", "#back-links");
             $("#buttons, #screen-areas").removeClass("hidden");
-            $("#yes").text("〇");
-            $("#no").text("✕");
-            $("#screen").addClass("hidden");
+            $("#yes").off("click").click(yes).text("〇");
+            $("#no").off("click").click(no).text("✕");
+            $("#screen").off("click").addClass("hidden");
         }
     }
     if (deck_i != 0 && !study_mode) {
@@ -598,12 +601,7 @@ function initialize (data) {
         disable_create_if_empty();
     });
     $("#new")[0].disabled = false;
-     // Set up event handlers
-    $("#yes").click(yes);
-    $("#no").click(no);
-    $("#screen").click(function(event){
-        if (!study_mode && !flipped) flip();
-    });
+     // Don't set up event handlers on screen regions yet.
      // Wire up everything in the settings
     $("#deck-builder").click(function(event){ event.stopPropagation(); });
     $("#new").click(start_deck_builder);
