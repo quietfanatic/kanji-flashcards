@@ -129,6 +129,7 @@ input[type=checkbox] {
 #control-body > label > button {
     min-width: 7.5em;
     height: 2em;
+    font-size: 100%;  /* Otherwise this is browser-dependent. */
 }
 #settings-show {
     clear: both;
@@ -155,6 +156,7 @@ input[type=checkbox] {
     margin-right: 0.2em;
     height: 2em;
     vertical-align: middle;
+    font-size: 100%;
 }
 #acknowledgements {
     margin-top: 1em;
@@ -289,6 +291,7 @@ input[type=checkbox] {
     margin-right: 0.4em;
     min-width: 7.5em;
     height: 2em;
+    font-size: 100%;
 }
 .finished-half {
     display: inline-block;
@@ -329,6 +332,7 @@ input[type=checkbox] {
 #deck-builder > label > button {
     min-width: 5em;
     height: 2em;
+    font-size: 100%;
 }
 .hide-db-section {
     display: none;
@@ -404,6 +408,7 @@ input[type=checkbox] {
 }
 #import-buttons > label > button {
     height: 2em;
+    font-size: 100%;
 }
 #import-text {
     width: 31em;
