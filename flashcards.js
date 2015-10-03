@@ -201,11 +201,11 @@ function update_display () {
         $("#old-correct").text(old_correct);
         if (incorrect.length == 0) {  // No sense continuing with an empty deck
             $("#continue")[0].disabled = true;
-            $("#continue-label")[0].addClass("aclickable");
+            $("#continue-label").addClass("aclickable");
         }
         else {
             $("#continue")[0].disabled = false;
-            $("#continue-label")[0].removeClass("aclickable");
+            $("#continue-label").removeClass("aclickable");
         }
     }
     else {  // Show card
