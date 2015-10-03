@@ -30,6 +30,13 @@
     text-decoration: underline;
     color: #ffbf6f;
 }
+.font-gothic .jp {
+    font-family: sans-serif;
+}
+.font-mincho .jp {
+    font-family: serif;
+}
+
 body {
     margin: 0;
     padding: 0.4em;
@@ -213,12 +220,6 @@ input[type=checkbox] {
     height: 0em;
     overflow: hidden;
 }
-.font-gothic .jp {
-    font-family: sans-serif;
-}
-.font-mincho .jp {
-    font-family: serif;
-}
 .card-field {
     padding: 0.2em;
     font-size: 200%;
@@ -226,7 +227,7 @@ input[type=checkbox] {
 .card-field:empty {
     padding: 0em;
 }
-.card-field > span {
+.card-field.jp > span {
     white-space: pre;
 }
 #notes-box {

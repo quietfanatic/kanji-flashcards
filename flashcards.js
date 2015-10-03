@@ -479,7 +479,7 @@ function initialize (data) {
                 meanings[j] = meanings[j].slice(1, -1);
             }
         }
-        meanings = span_join(meanings, ", ");
+        meanings = span_join(meanings, "; ");
         var grade = grade_m == null ? 0 : parseInt(grade_m[0].slice(1));
 
         dictionary[line[0]] = {
