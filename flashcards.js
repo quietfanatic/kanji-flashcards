@@ -460,17 +460,17 @@ function initialize (data) {
         var names_m = line.match(/ T[^{]*/);
         var grade_m = line.match(/\bG[0-9]+\b/);
 
-        var onyomi = span_join(line.match(/-?[ァ-ヺ][.ァ-ヺ]*-?/g), "　");
+        var onyomi = span_join(line.match(/-?[ァ-ヺ][.ァ-ヺ]*-?/g), " ");
         var kunyomi = pre_names_m[0].match(/-?[ぁ-ゖ][.ぁ-ゖ]*-?/g);
         if (kunyomi != null) {
             for (var j = 0; j < kunyomi.length; j++) {
                 kunyomi[j] = kunyomi[j].replace(/\.(.*)$/, "<span class=\"okurigana\">$1</span>");
             }
         }
-        kunyomi = span_join(kunyomi, "　");
+        kunyomi = span_join(kunyomi, " ");
 
         var nanori = names_m == null ? null : names_m[0].match(/-?[ぁ-ゖ][.ぁ-ゖ]*-?/g);
-        nanori = span_join(nanori, "　");
+        nanori = span_join(nanori, " ");
         if (nanori != "") nanori = "（" + nanori + "）";
 
         var meanings = line.match(/\{[^}]+\}/g);

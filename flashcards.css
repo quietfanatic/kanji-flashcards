@@ -223,9 +223,13 @@ input[type=checkbox] {
 .card-field {
     padding: 0.2em;
     font-size: 200%;
+    width: 16em;
 }
 .card-field:empty {
     padding: 0em;
+}
+.card-field.jp {
+    word-spacing: 0.5em;
 }
 .card-field.jp > span {
     white-space: pre;
