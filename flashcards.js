@@ -634,6 +634,7 @@ function initialize (data) {
     $("#export").click(export_deck);
     $("#status").text("Everything's ready.").addClass("hidden");
     $(document).keydown(function(e){
+        var used = true;
         if (e.which == 13 || e.which == 32) {
             flip();
         }
@@ -646,11 +647,12 @@ function initialize (data) {
         else if (e.which == 8) {
             undo();
         }
+        else used = false;
         if (keyboard_tutorial == 0 && !show_tutorial) {
             keyboard_tutorial = 1;
             update_display();
         }
-        e.preventDefault();
+        if (used) e.preventDefault();
     });
      // Don't react to keypresses while typing other places
     $("#notes, #deck-builder").keydown(function(event){ event.stopPropagation(); });
