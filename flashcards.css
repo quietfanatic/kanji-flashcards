@@ -26,8 +26,9 @@
     left: 0;
     right: 0;
     bottom: 0;
-    top: 0;
+    top: 0.4em;
     padding: 0.4em;
+    padding-top: 0;
     z-index: -2;
 }
 #main {
@@ -40,7 +41,7 @@
     display: block;
     visibility: hidden;
 }
-.clickable {
+.clickable, label:not(.aclickable) {
     cursor: pointer;
 }
 .aclickable {
@@ -61,12 +62,10 @@ input[type=checkbox] {
  /* Control block */
 #control {
     width: 32em;
-    margin: 0;
     margin-left: auto;
     margin-right: auto;
     border-top: 1px solid;
     border-bottom: 1px solid;
-    padding: 0.2em;
     cursor: auto;
 }
 #control-hider {
@@ -81,12 +80,17 @@ input[type=checkbox] {
 #title {
     float: left;
     font-weight: bold;
+    min-width: 8em;
+    text-align: left;
 }
 #control-label {
     cursor: pointer;
     float: right;
     margin: -1em;
     padding: 1em;
+    z-index: -1;
+    min-width: 8em;
+    text-align: right;
 }
 #control-label:before {
     content: "Show ";
@@ -102,16 +106,21 @@ input[type=checkbox] {
 }
 #control-body {
     display: none;
-    padding: 0.2em;
-    padding-left: 0.6em;
+    padding-top: 0.2em;
+    padding-bottom: 0.4em;
     text-align: center;
     clear: both;
 }
 #control-hider:checked ~ #control-body {
     display: block;
 }
-#control-body > button {
-    margin: 0.4em;
+#control-body > label {
+    display: inline-block;
+    padding: 1em;
+    padding-top: 0.5em;
+    padding-bottom: 0.5em;
+}
+#control-body > label > button {
     min-width: 7.5em;
 }
 #settings-undo {
@@ -126,6 +135,9 @@ input[type=checkbox] {
     width: 14em;
     margin-top: 0.4em;
     margin-bottom: 0.4em;
+}
+.settings-half > label {
+    display: block;
 }
 #settings-show .settings-half {
     text-align: left;
@@ -291,8 +303,11 @@ input[type=checkbox] {
     text-align: center;
     cursor: auto;
 }
-#deck-builder > button {
-    margin: 1em;
+#deck-builder > label {
+    display: inline-block;
+    padding: 1em;
+}
+#deck-builder > label > button {
     min-width: 5em;
 }
 .hide-db-section {
@@ -350,10 +365,11 @@ input[type=checkbox] {
 .grade-select > div.use {
     color: inherit;
 }
-#import-buttons > button {
-    margin: 1em;
-    margin-top: 0em;
-    margin-bottom: 0.5em;
+#import-buttons > label {
+    display: inline-block;
+    padding: 1em;
+    margin-top: -1em;
+    padding-bottom: 0.5em;
 }
 #import-text {
     width: 99%;

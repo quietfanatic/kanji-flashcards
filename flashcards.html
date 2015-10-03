@@ -18,46 +18,46 @@
         <input type="checkbox" id="control-hider" />
         <div id="control-header">
             <span id="title">Kanji Flashcards</span>
-            <span id="count">0/0</span>
+            <span id="count">0 / 0</span>
             <label for="control-hider" id="control-label">settings</label>
         </div>
         <div id="control-body">
-            <button id="new" disabled>New deck...</button>
-            <button id="undo" disabled>Can't undo</button>
+            <label><button id="new">New deck...</button></label>
+            <label id="undo-label"><button id="undo" disabled>Can't undo</button></label>
             <div id="settings-show">
                 <div class="settings-half">
                     <div class="settings-label">Show on front:</div>
-                    <div><input type="checkbox" id="front-kanji" checked /> <label for="front-kanji">Kanji</label></div>
-                    <div><input type="checkbox" id="front-on-yomi" /> <label for="front-on-yomi">On-Yomi</label></div>
-                    <div><input type="checkbox" id="front-kun-yomi" /> <label for="front-kun-yomi">Kun-Yomi</label></div>
-                    <div><input type="checkbox" id="front-nanori" /> <label for="front-nanori">Kun-Yomi (names)</label></div>
-                    <div><input type="checkbox" id="front-meanings" /> <label for="front-meanings">English meanings</label></div>
-                    <div><input type="checkbox" id="front-notes" /> <label for="front-notes">Custom notes</label></div>
-                    <div><input type="checkbox" id="front-links" /> <label for="front-links">Extra links</label></div>
+                    <label><input type="checkbox" id="front-kanji" checked /> Kanji</label>
+                    <label><input type="checkbox" id="front-on-yomi" /> On-Yomi</label>
+                    <label><input type="checkbox" id="front-kun-yomi" /> Kun-Yomi</label>
+                    <label><input type="checkbox" id="front-nanori" /> Kun-Yomi (names)</label>
+                    <label><input type="checkbox" id="front-meanings" /> English meanings</label>
+                    <label><input type="checkbox" id="front-notes" /> Custom notes</label>
+                    <label><input type="checkbox" id="front-links" /> Extra links</label>
                 </div>
                 <div class="settings-half">
                     <div class="settings-label">Show on back:</div>
-                    <div><input type="checkbox" id="back-kanji" checked /> <label for="back-kanji">Kanji</label></div>
-                    <div><input type="checkbox" id="back-on-yomi" checked /> <label for="back-on-yomi">On-Yomi</label></div>
-                    <div><input type="checkbox" id="back-kun-yomi" checked /> <label for="back-kun-yomi">Kun-Yomi</label></div>
-                    <div><input type="checkbox" id="back-nanori" /> <label for="back-nanori">Kun-Yomi (names)</label></div>
-                    <div><input type="checkbox" id="back-meanings" checked /> <label for="back-meanings">English meanings</label></div>
-                    <div><input type="checkbox" id="back-notes" /> <label for="back-notes">Custom notes</label></div>
-                    <div><input type="checkbox" id="back-links" checked /> <label for="back-links">Extra links</label></div>
+                    <label><input type="checkbox" id="back-kanji" checked /> Kanji</label>
+                    <label><input type="checkbox" id="back-on-yomi" checked /> On-Yomi</label>
+                    <label><input type="checkbox" id="back-kun-yomi" checked /> Kun-Yomi</label>
+                    <label><input type="checkbox" id="back-nanori" /> Kun-Yomi (names)</label>
+                    <label><input type="checkbox" id="back-meanings" checked /> English meanings</label>
+                    <label><input type="checkbox" id="back-notes" /> Custom notes</label>
+                    <label><input type="checkbox" id="back-links" checked /> Extra links</label>
                 </div>
             </div>
             <div id="settings-style">
                 <div class="settings-half">
-                    <label for="theme-select">Theme: </label><select id="theme-select">
+                    <label>Theme: <select id="theme-select">
                         <option value="deepforest">Deepforest</option>
                         <option value="paper">Paper</option>
-                    </select>
+                    </select></label>
                 </div>
                 <div class="settings-half">
-                    <label for="font-select">Font: </label><select id="font-select">
+                    <label>Font: <select id="font-select">
                         <option value="gothic">Gothic</option>
                         <option value="mincho">Mincho</option>
-                    </select>
+                    </select></label>
                 </div>
             </div>
             <div id="acknowledgements">
@@ -96,9 +96,9 @@
     </div>
     <div id="finished" class="hidden">
         <div id="finished-buttons">
-            <button id="continue">Continue</button>
-            <button id="start-over">Start over</button>
-            <button id="finished-new">New deck...</button>
+            <label id="continue-label"><button id="continue">Continue</button>
+            <label><button id="start-over">Start over</button>
+            <label><button id="finished-new">New deck...</button>
         </div>
         <div class="finished-half">
             <div id="incorrect-label">✕</div>
@@ -111,17 +111,14 @@
         </div>
     </div>
     <div id="deck-builder" class="hidden">
-        <button id="deck-cancel">Cancel</button>
-        <button id="deck-create">Start</button>
-        <button id="deck-study">Study</button>
+        <label><button id="deck-cancel">Cancel</button></label>
+        <label><button id="deck-create">Start</button></label>
+        <label><button id="deck-study">Study</button></label>
         <div id="grades">
             <input type="checkbox" class="hide-db-section" id="hide-grade-#" />
             <div class="db-section">
                 <div class="db-header">
-                    <div class="db-title">
-                        <input type="checkbox" class="use-grade" id="use-grade-#" />
-                        <label for="use-grade-#">Grade #</label>
-                    </div>
+                    <label class="db-title"><input type="checkbox" class="use-grade" id="use-grade-#" /> Grade #</label>
                     <span id="grade-#-count">0 / 0</span>
                     <label class="db-label" for="hide-grade-#">Select individual</label>
                 </div>
@@ -137,8 +134,8 @@
             </div>
             <div class="db-body">
                 <div id="import-buttons">
-                    <button id="import">▲ Import</button>
-                    <button id="export">Export ▼</button>
+                    <label><button id="import">▲ Import</button></label>
+                    <label><button id="export">Export ▼</button></label>
                 </div>
                 <textarea id="import-text" spellcheck="false"></textarea>
             </div>

@@ -199,7 +199,14 @@ function update_display () {
         $("#correct-label").text(correct_count);
         $("#correct").text(correct);
         $("#old-correct").text(old_correct);
-        $("#continue")[0].disabled = incorrect.length == 0;  // No sense continuing with an empty deck
+        if (incorrect.length == 0) {  // No sense continuing with an empty deck
+            $("#continue")[0].disabled = true;
+            $("#continue-label")[0].addClass("aclickable");
+        }
+        else {
+            $("#continue")[0].disabled = false;
+            $("#continue-label")[0].removeClass("aclickable");
+        }
     }
     else {  // Show card
         $("#finished, #deck-builder").addClass("hidden");
@@ -267,9 +274,11 @@ function update_display () {
     if (deck_i != 0) {
         var symbol = correct[correct.length-1] == deck[deck_i-1] ? "〇" : "✕";
         $("#undo").text("Undo " + symbol + " " + deck[deck_i-1])[0].disabled = false;
+        $("#undo-label").removeClass("aclickable");
     }
     else {
         $("#undo").text("Can't undo")[0].disabled = true;
+        $("#undo-label").addClass("aclickable");
     }
     var count_text = (deck_i < deck.length ? (deck_i + 1) : deck.length)
     count_text += " / " + deck.length;
