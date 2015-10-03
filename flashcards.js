@@ -176,12 +176,12 @@ function update_display () {
     }
     var deck_i = correct.length + incorrect.length;
     if (deck_builder) {  // Show deck builder
-        $("#card, #finished").addClass("hidden");
+        $("#card, #finished, #notes-box, #links-box").addClass("hidden");
         $("#deck-builder").removeClass("hidden");
         $("#buttons, #screen-areas").addClass("hidden");
         $("#screen").addClass("hidden");
         $("#yes, #no, #screen").off("click");
-        $("#status").addClass("hidden");
+        $("#status, #bottom-status").addClass("hidden");
     }
     else if (deck_i == deck.length) {  // Show finished screen
         $("#card, #deck-builder").addClass("hidden");
