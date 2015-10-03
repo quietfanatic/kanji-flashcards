@@ -238,9 +238,9 @@ function update_display () {
                 $("#bottom-status").removeClass("hidden");
             }
         }
-        else if (keyboard_tutorial) {
+        else if (keyboard_tutorial == 1) {
             $("#status").text("").addClass("hidden");
-            $("#bottom-status").html("-- Keyboard Shortcuts --<br>Space, Enter : Flip card<br>C, Y, O : Correct<br>E, N, X : Incorrect").removeClass("hidden");
+            $("#bottom-status").html("-- Keyboard Shortcuts --<br>Space, Enter : Flip card<br>C, Y, O : Correct<br>E, N, X : Incorrect<br>Backspace : Undo").removeClass("hidden");
         }
         else {
             $("#status, #bottom-status").text("").addClass("hidden");
@@ -643,10 +643,14 @@ function initialize (data) {
         else if (e.which == 69 || e.which == 78 || e.which == 88) {
             no();
         }
+        else if (e.which == 8) {
+            undo();
+        }
         if (keyboard_tutorial == 0 && !show_tutorial) {
             keyboard_tutorial = 1;
             update_display();
         }
+        e.preventDefault();
     });
      // Don't react to keypresses while typing other places
     $("#notes, #deck-builder").keydown(function(event){ event.stopPropagation(); });
