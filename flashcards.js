@@ -190,7 +190,7 @@ function update_display () {
         $("#status, #bottom-status").addClass("hidden");
     }
     else if (deck_i == deck.length) {  // Show finished screen
-        $("#card, #deck-builder").addClass("hidden");
+        $("#card, #deck-builder, #notes-box, #links-box, #bottom-status").addClass("hidden");
         $("#finished").removeClass("hidden");
         $("#buttons, #screen-areas").addClass("hidden");
         $("#screen").addClass("hidden");
