@@ -294,7 +294,7 @@ input[type=checkbox] {
     display: inline-block;
     padding: 1em;
 }
-#finished > button {
+#finished > label > button {
     min-width: 7.5em;
     height: 2em;
     font-size: 100%;
