@@ -53,6 +53,7 @@ function toggle_help () {
     if (show_help) {
         $("#control-hider")[0].checked = false;
         if (deck_builder) {
+            alert("asdf");
             $(document).scrollTop($("#help").offset().top - 80);
         }
     }
