@@ -461,6 +461,12 @@ input[type=checkbox] {
     text-align: center;
     clear: both;
 }
+#help li {
+    margin-bottom: 0.2em;
+}
+#help > p + ul {
+    margin-top: -0.6em;
+}
 #help-end {
     clear: both;
 }
