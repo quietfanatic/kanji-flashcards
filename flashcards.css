@@ -8,21 +8,38 @@
  */
 
  /* Wrapper */
-.theme-paper { } /* Just all default HTML colors */
+.theme-paper {
+    background-color: #ffffff;
+    color: #000000;
+    font-family: "Georgia", "Droid Serif", "Bitstream Charter", serif;
+}
 .theme-deepforest {
     background-color: #0b0800;
     color: #f7fff7;
     font-family: "Georgia", "Droid Serif", "Bitstream Charter", serif;
 }
+.theme-paper a {
+    color: #0000ee;
+    cursor: pointer;
+}
 .theme-deepforest a {
     color: #6fff4f;
     text-decoration: none;
+    cursor: pointer;
 }
-.theme-deepforest a:visited {
+.theme-paper a:visited,
+.theme-paper a.visited {
+    color: #551a8b;
+}
+.theme-deepforest a:visited,
+.theme-deepforest a.visited {
     color: #9fcf2f;
 }
 .theme-deepforest a:hover {
     text-decoration: underline;
+}
+.theme-paper a:focus, .theme-paper a:active {
+    color: #ee0000;
 }
 .theme-deepforest a:focus, .theme-deepforest a:active {
     outline: none;
@@ -39,6 +56,7 @@
 body {
     margin: 0;
     padding: 0.4em;
+    padding-bottom: 1em;
     text-align: center;
     font-size: 16px;
 }
@@ -326,7 +344,6 @@ input[type=checkbox] {
     margin-top: 0;
     margin-left: auto;
     margin-right: auto;
-    margin-bottom: 1em;
     text-align: center;
     cursor: auto;
 }
@@ -429,22 +446,23 @@ input[type=checkbox] {
     margin: auto;
     margin-top: 0.5em;
     margin-bottom: 0.5em;
-    padding: 0.5em;
+    padding-left: 1em;
+    padding-right: 1em;
     text-align: left;
-    border-top: 1px solid;
-    border-bottom: 1px solid;
+}
+#help > label {
+    margin: -1em;
+    padding: 1.2em;
+    padding-right: 1.5em;
+    float: right;
+    text-align: right;
 }
 #help > h3 {
     text-align: center;
+    clear: both;
 }
-#help > label {
-    display: block;
-    margin: 0.5em;
-    text-align: center;
-}
-#help ul {
-    margin-top: 0.5em;
-    margin-bottom: 1em;
+#help-end {
+    clear: both;
 }
 
  /* Screen-wide click areas */

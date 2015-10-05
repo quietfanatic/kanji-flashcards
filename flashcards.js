@@ -50,6 +50,7 @@ function stop_deck_builder () {
 function toggle_help () {
     show_help = !show_help;
     if (show_help) {
+        $("#control-hider")[0].checked = false;
          // TODO: jump to help
     }
     update_display();
@@ -195,11 +196,18 @@ function update_display () {
     }
     else {
         $("#help").addClass("hidden");
-        $(".show-help").text("Help");
+        $(".show-help").text("Show Help");
     }
     if (deck_builder) {  // Show deck builder
         $("#card, #finished, #notes-box, #links-box").addClass("hidden");
+        $("#buttons, #screen-areas").addClass("hidden");
+        $("#screen").addClass("hidden");
+        $("#yes, #no, #screen").off("click");
+        $("#status, #bottom-status").addClass("hidden");
         $("#deck-builder").removeClass("hidden");
+    }
+    else if (show_help) {  // Help can show together with deck builder
+        $("#card, #finished, #notes-box, #links-box").addClass("hidden");
         $("#buttons, #screen-areas").addClass("hidden");
         $("#screen").addClass("hidden");
         $("#yes, #no, #screen").off("click");
