@@ -195,7 +195,7 @@ function update_display () {
         $("#buttons, #screen-areas").addClass("hidden");
         $("#screen").addClass("hidden");
         $("#yes, #no, #screen").off("click");
-        $("#status").html("おつかれさまでした！").removeClass("hidden");
+        $("#status").html("<span class=\"jp\">おつかれさまでした！</span>").removeClass("hidden");
         $("#incorrect-label").text("✕ " + incorrect.length);
         $("#incorrect").text(incorrect);
         var correct_count = "〇 " + correct.length;
@@ -287,7 +287,7 @@ function update_display () {
     }
     if (deck_i != 0 && !study_mode) {
         var symbol = correct[correct.length-1] == deck[deck_i-1] ? "〇" : "✕";
-        $("#undo").text("Undo " + symbol + " " + deck[deck_i-1])[0].disabled = false;
+        $("#undo").html("Undo " + symbol + " <span class=\"jp\">" + deck[deck_i-1] + "</span>")[0].disabled = false;
         $("#undo-label").removeClass("aclickable");
     }
     else {
