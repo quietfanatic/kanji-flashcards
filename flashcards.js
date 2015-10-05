@@ -17,6 +17,7 @@ var show_tutorial = true;
 var study_mode = false;
 var deck_builder = false;
 var keyboard_tutorial = 0;
+var show_help = false;
 
 ///// Actions /////
 
@@ -44,6 +45,13 @@ function start_deck_builder () {
 }
 function stop_deck_builder () {
     deck_builder = false;
+    update_display();
+}
+function toggle_help () {
+    show_help = !show_help;
+    if (show_help) {
+         // TODO: jump to help
+    }
     update_display();
 }
 
@@ -181,6 +189,14 @@ function update_display () {
         $(elem).addClass("hidden");
     }
     var deck_i = correct.length + incorrect.length;
+    if (show_help) {
+        $("#help").removeClass("hidden");
+        $(".show-help").text("Close help");
+    }
+    else {
+        $("#help").addClass("hidden");
+        $(".show-help").text("Help");
+    }
     if (deck_builder) {  // Show deck builder
         $("#card, #finished, #notes-box, #links-box").addClass("hidden");
         $("#deck-builder").removeClass("hidden");
@@ -613,6 +629,7 @@ function initialize (data) {
     $("#new")[0].disabled = false;
      // Don't set up event handlers on screen regions yet.
      // Wire up everything in the settings
+    $(".show-help").click(toggle_help);
     $("#deck-builder").click(function(event){ event.stopPropagation(); });
     $("#new").click(start_deck_builder);
     $("#undo").click(undo);

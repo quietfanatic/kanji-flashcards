@@ -4,8 +4,7 @@
     2: screen-left, screen-right
     3: card, status
     4: screen
-    5: control
-    6: notes, links
+    5: control, notes, links, help
  */
 
  /* Wrapper */
@@ -234,7 +233,7 @@ input[type=checkbox] {
 }
 #notes-box {
     position: relative;
-    z-index: 6;
+    z-index: 5;
     width: 32em;
     margin: auto;
     padding: 0.5em;
@@ -249,7 +248,7 @@ input[type=checkbox] {
 }
 #links-box {
     position: relative;
-    z-index: 6;
+    z-index: 5;
     width: 32em;
     margin: auto;
     cursor: auto;
@@ -422,9 +421,35 @@ input[type=checkbox] {
     margin-bottom: 0.5em;
 }
 
+ /* Help */
+#help {
+    position: relative;
+    z-index: 5;
+    width: 32em;
+    margin: auto;
+    margin-top: 0.5em;
+    margin-bottom: 0.5em;
+    padding: 0.5em;
+    text-align: left;
+    border-top: 1px solid;
+    border-bottom: 1px solid;
+}
+#help > h3 {
+    text-align: center;
+}
+#help > label {
+    display: block;
+    margin: 0.5em;
+    text-align: center;
+}
+#help ul {
+    margin-top: 0.5em;
+    margin-bottom: 1em;
+}
+
  /* Screen-wide click areas */
 #screen {
-    position: absolute;
+    position: fixed;
     left: 0;
     right: 0;
     bottom: 0;
@@ -433,7 +458,7 @@ input[type=checkbox] {
 }
 #screen-left, #screen-right {
     display: block;
-    position: absolute;
+    position: fixed;
     top: 16em;
     bottom: 0;
     width: 50%;
