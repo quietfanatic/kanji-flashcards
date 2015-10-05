@@ -49,11 +49,13 @@ function stop_deck_builder () {
 }
 function toggle_help () {
     show_help = !show_help;
+    update_display();
     if (show_help) {
         $("#control-hider")[0].checked = false;
-         // TODO: jump to help
+        if (deck_builder) {
+            $(document).scrollTop($("#help").offset().top - 80);
+        }
     }
-    update_display();
 }
 
 function draw () {  // As in draw a card, not as in draw a picture
