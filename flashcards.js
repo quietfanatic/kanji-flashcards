@@ -42,6 +42,9 @@ function start_deck_builder () {
     deck_builder = true;
     $("#control-hider")[0].checked = false;
     update_display();
+    if (deck_builder) {
+        $(document).scrollTop(0);
+    }
 }
 function stop_deck_builder () {
     deck_builder = false;
@@ -55,6 +58,12 @@ function toggle_help () {
         if (deck_builder) {
             $(document).scrollTop($("#help").offset().top - 80);
         }
+        else {
+            $(document).scrollTop(0);
+        }
+    }
+    else {
+        $(document).scrollTop(0);
     }
 }
 
