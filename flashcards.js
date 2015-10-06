@@ -21,7 +21,7 @@ var show_help = false;
 
 ///// Actions /////
 
-function create_deck (study) {
+function create_deck (study, no_save) {
     original_deck = "";
      // Search deck builder for all selected kanji
     var selected = $(".grade-select > div.use");
@@ -34,7 +34,7 @@ function create_deck (study) {
     incorrect = "";
     old_correct = "";
     study_mode = study;
-    save_deck();
+    if (!no_save) save_deck();
     draw();
 }
 
@@ -53,7 +53,6 @@ function toggle_help () {
     if (show_help) {
         $("#control-hider")[0].checked = false;
         if (deck_builder) {
-            alert("asdf");
             $(document).scrollTop($("#help").offset().top - 80);
         }
     }
@@ -339,9 +338,7 @@ function save_deck () {
         localStorage.setItem("kanji-flashcards.incorrect", incorrect);
         localStorage.setItem("kanji-flashcards.old_correct", old_correct);
         localStorage.setItem("kanji-flashcards.study_mode", study_mode);
-         // Old version stuff
-        localStorage.removeItem("kanji-flashcards.n_correct");
-        localStorage.removeItem("kanji-flashcards.deck_size");
+        $("#delete-data").removeClass("visited");
     }
 }
 function load_deck () {
@@ -364,6 +361,7 @@ function load_deck () {
             if (divs[i].textContent in in_original_deck)
                 $(divs[i]).click();
         }
+        $("#delete-data").removeClass("visited");
     }
     else {
         $("#use-grade-1").click();
@@ -385,6 +383,20 @@ function load_notes (kanji) {
         var notes = window.localStorage.getItem("kanji-flashcards.notes." + kanji);
         if (notes) $("#notes").val(notes);
         else $("#notes").val("");
+    }
+}
+function delete_data () {
+    if (window.localStorage) {
+        var keys = [];
+        for (var i = 0; i < window.localStorage.length; i++) {
+            if (window.localStorage.key(i).match(/^kanji-flashcards./)) {
+                keys.push(window.localStorage.key(i));
+            }
+        }
+        for (var i = 0; i < keys.length; i++) {
+            window.localStorage.removeItem(keys[i]);
+        }
+        $("#delete-data").addClass("visited");
     }
 }
 
@@ -551,26 +563,6 @@ function initialize (data) {
      // Create deck builder
     var template = $("#grades").html();
     var builder = "";
-     // hiragana
-    var individual = "";
-    var count = 0;
-    for (var k in hiragana) {
-        individual += "<div>" + k + "</div>";
-        count += 1;
-    }
-    builder += template.replace(/Grade #/, "Hiragana").replace(/#/g, "hiragana")
-                       .replace("Select kanji", "Select kana")
-                       .replace("0 / 0", "0 / " + count).replace("仮", individual);
-     // katakana
-    var individual = "";
-    var count = 0;
-    for (var k in katakana) {
-        individual += "<div>" + k + "</div>";
-        count += 1;
-    }
-    builder += template.replace(/Grade #/, "Katakana").replace(/#/g, "katakana")
-                       .replace("Select kanji", "Select kana")
-                       .replace("0 / 0", "0 / " + count).replace("仮", individual);
      // grades
     for (var i = 1; i <= 12; i++) {
         var individual = "";
@@ -604,11 +596,11 @@ function initialize (data) {
     $(".grade-select > div").click(function (event) {
         var self = event.currentTarget;
         var parent = self.parentNode;
-        if (self.className == "use") {
-            self.className = "";
+        if ($(self).hasClass("use")) {
+            $(self).removeClass("use");
         }
         else {
-            self.className = "use";
+            $(self).addClass("use");
         }
         var grade = parent.id.match(/^grade-(.*)-select$/)[1];
         var num = 0;
@@ -660,7 +652,7 @@ function initialize (data) {
     $("#deck-cancel").click(stop_deck_builder);
     $("#import").click(import_deck);
     $("#export").click(export_deck);
-    $("#status").text("Everything's ready.").addClass("hidden");
+    $("#delete-data").click(delete_data);
     $(document).keydown(function(e){
         var used = true;
         if (e.which == 13 || e.which == 32) {
@@ -685,6 +677,7 @@ function initialize (data) {
      // Don't react to keypresses while typing other places
     $("#notes, #deck-builder").keydown(function(event){ event.stopPropagation(); });
     load_deck();
+    $("#status").text("Everything's ready.").addClass("hidden");
     draw();
 }
 
@@ -705,6 +698,6 @@ function span_join (list, sep) {
 
 ///// Not worth putting in a separate file /////
 
-var hiragana = {"あ":"a","い":"i","う":"u","え":"e","お":"o","か":"ka","き":"ki","く":"ku","け":"ke","こ":"ko","さ":"sa","し":"si","す":"su","せ":"se","そ":"so","た":"ta","ち":"chi","つ":"tsu","て":"te","と":"to","な":"na","に":"ni","ぬ":"nu","ね":"ne","の":"no","は":"ha","ひ":"hi","ふ":"fu","へ":"he","ほ":"ho","ま":"ma","み":"mi","む":"mu","め":"me","も":"mo","や":"ya","ゆ":"yu","よ":"yo","ら":"ra","り":"ri","る":"ru","れ":"re","ろ":"ro","わ":"wa","を":"wo","ん":"n",};
+var hiragana = {"あ":"a","い":"i","う":"u","え":"e","お":"o","か":"ka","き":"ki","く":"ku","け":"ke","こ":"ko","さ":"sa","し":"si","す":"su","せ":"se","そ":"so","た":"ta","ち":"chi","つ":"tsu","て":"te","と":"to","な":"na","に":"ni","ぬ":"nu","ね":"ne","の":"no","は":"ha","ひ":"hi","ふ":"fu","へ":"he","ほ":"ho","ま":"ma","み":"mi","む":"mu","め":"me","も":"mo","や":"ya","ゆ":"yu","よ":"yo","ら":"ra","り":"ri","る":"ru","れ":"re","ろ":"ro","わ":"wa","を":"wo","ん":"n"};
 var katakana = {"ア":"a","イ":"i","ウ":"u","エ":"e","オ":"o","カ":"ka","キ":"ki","ク":"ku","ケ":"ke","コ":"ko","サ":"sa","シ":"si","ス":"su","セ":"se","ソ":"so","タ":"ta","チ":"chi","ツ":"tsu","テ":"te","ト":"to","ナ":"na","ニ":"ni","ヌ":"nu","ネ":"ne","ノ":"no","ハ":"ha","ヒ":"hi","フ":"fu","ヘ":"he","ホ":"ho","マ":"ma","ミ":"mi","ム":"mu","メ":"me","モ":"mo","ヤ":"ya","ユ":"yu","ヨ":"yo","ラ":"ra","リ":"ri","ル":"ru","レ":"re","ロ":"ro","ワ":"wa","ヲ":"wo","ン":"n"};
 

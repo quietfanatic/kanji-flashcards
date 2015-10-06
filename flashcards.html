@@ -117,6 +117,24 @@
     <label><button id="deck-cancel">Cancel</button></label>
     <label id="deck-create-label"><button id="deck-create">Start</button></label>
     <label id="deck-study-label"><button id="deck-study">Study</button></label>
+    <input type="checkbox" class="hide-db-section" id="hide-grade-hiragana" />
+    <div class="db-section">
+        <div class="db-header">
+            <label class="db-title"><input type="checkbox" class="use-grade" id="use-grade-hiragana" /> Hiragana</label>
+            <div class="db-count" id="grade-hiragana-count">0 / 46</div>
+            <label class="db-label" for="hide-grade-hiragana">Select kana</label>
+        </div>
+        <div class="db-body grade-select jp" id="grade-hiragana-select"><div>あ</div><div>い</div><div>う</div><div>え</div><div class="t">お</div><div>か</div><div>き</div><div>く</div><div>け</div><div class="n">こ</div><div>さ</div><div>し</div><div>す</div><div>せ</div><div class="t">そ</div><div>た</div><div>ち</div><div>つ</div><div>て</div><div class="n">と</div><div>な</div><div>に</div><div>ぬ</div><div>ね</div><div class="t">の</div><div>は</div><div>ひ</div><div>ふ</div><div>へ</div><div class="n">ほ</div><div>ま</div><div>み</div><div>む</div><div>め</div><div class="t">も</div><div class="t">や</div><div class="t">ゆ</div><div class="n">よ</div><div>ら</div><div>り</div><div>る</div><div>れ</div><div class="t">ろ</div><div class="t">わ</div><div class="t">を</div><div>ん</div></div>
+    </div>
+    <input type="checkbox" class="hide-db-section" id="hide-grade-katakana" />
+    <div class="db-section">
+        <div class="db-header">
+            <label class="db-title"><input type="checkbox" class="use-grade" id="use-grade-katakana" /> Katakana</label>
+            <div class="db-count" id="grade-katakana-count">0 / 46</div>
+            <label class="db-label" for="hide-grade-katakana">Select kana</label>
+        </div>
+        <div class="db-body grade-select jp" id="grade-katakana-select"><div>ア</div><div>イ</div><div>ウ</div><div>エ</div><div class="t">オ</div><div>カ</div><div>キ</div><div>ク</div><div>ケ</div><div class="n">コ</div><div>サ</div><div>シ</div><div>ス</div><div>セ</div><div class="t">ソ</div><div>タ</div><div>チ</div><div>ツ</div><div>テ</div><div class="n">ト</div><div>ナ</div><div>ニ</div><div>ヌ</div><div>ネ</div><div class="t">ノ</div><div>ハ</div><div>ヒ</div><div>フ</div><div>ヘ</div><div class="n">ホ</div><div>マ</div><div>ミ</div><div>ム</div><div>メ</div><div class="t">モ</div><div class="t">ヤ</div><div class="t">ユ</div><div class="n">ヨ</div><div>ラ</div><div>リ</div><div>ル</div><div>レ</div><div class="t">ロ</div><div class="t">ワ</div><div class="t">ヲ</div><div>ン</div></div>
+    </div>
     <div id="grades">
         <input type="checkbox" class="hide-db-section" id="hide-grade-#" />
         <div class="db-section">
@@ -147,10 +165,11 @@
     <label><button class="show-help hidden"></button>Close Help ✕</label>
     <h3>About</h3>
 <p>This is a site for studying Japanese characters.  It uses virtual flashcards which have a front and back.  First you look at the front of the card, and guess what's on the back, then you flip the card to the back and see if your guess was correct.  After you have gone through the whole deck, you are able to take all the cards you got incorrect, shuffle them back up, and go over them again.  This app contains the jouyou (regular-use) kanji, which is a set of characters standardized by the Japanese government to be used in newspapers and taught in schools.</p>
-<p>You can close this tab at any time, and your progress will be recorded in your browser on this device.  The next time you open this page, you'll resume from where you left off.  No data is sent to the server.<!--  If you want you can <a id="delete-data">delete all your stored data</a>.</p>-->
+<p>You can close this tab at any time, and your progress will be recorded in your browser on this device.  The next time you open this page, you'll resume from where you left off.  No data is sent to the server.  If you want you can <a id="delete-data" class="visited">delete all your stored data</a>.</p>
     <h3>Controls</h3>
 <p>On the front of the card, you can click or tap anywhere on the screen to flip the card over.  If you have a keyboard you can also press Space or Enter to flip.  On the back of the card, you can press the 〇 button for correct or the ✕ button for incorrect.  Or you can tap the empty space on the bottom of the screen; on the right side for correct or the left side for incorrect.  On a keyboard, you can press O, Y, or C for correct or X, N, or E for incorrect.  If you have pressed the wrong button, you can click "Show settings" and then click on "Undo", or press Backspace if you have a keyboard.</p>
 <p>Once you have gone through the entire deck, you will be shown lists of which characters you got correct and incorrect, as well as three buttons.  If you press "Continue", all the incorrect kanji will be shuffled into a new deck and you'll continue practicing with those cards.  If you press "Start Over", everything in the original deck you started with will be shuffled back together and you'll start over.  If you press "New Deck...", you'll go to the deck builder.</p>
+<p>If the text on this page is too small on your desktop computer, press Ctrl+ to zoom in.  You can press Ctrl- to zoom out and Ctrl 0 (zero) to return to original size.</p>
     <h3>Settings</h3>
 <p>There are three sections in the settings screen.  At the top, there are three buttons.  The "Show help" button shows this screen.  The "New Deck..." buttons opens the deck builder.  The "Undo" button goes back one kanji.</p>
 <p>Below the buttons, you can select what you show on the front and back of each card.</p>
@@ -177,7 +196,7 @@
 <ul><li>Do multiple grades together every once in a while.  There are kanji between grades that resemble each other and it's worthwhile to learn to tell them apart.  If you have a bunch of kanji you have trouble telling apart, try making a deck containing just them.</li>
     <li>Try taking a break of at least five minutes before hitting the Continue button.  You will remember things better after a bit of time has passed.</li>
     <li>Have fun!  If you find you're getting frustrated or bored, take a break and do something else.</li>
-    <li>Mix studying kanji with reading actual Japanese writing.  It is a much easier (and more fun) to learn when you have context.  If you're just starting out and don't know very much, I recommend downloading <a href="https://addons.mozilla.org/en-US/firefox/addon/rikaichan/" title="rikaichan :: Add-ons for Firefox">Rikaichan</a>, a mouseover translator for Firefox, and then visiting some Japanese websites related to things you're interested in.  There are other similar extensions for other browsers.  Also, download a Japanese dictionary app to your phone, and look for a kanji handwriting recognition app (Google translate is pretty good at it).  Having fun is the best way to learn!</li>
+    <li>Mix studying kanji with reading actual Japanese writing.  It is a much easier (and more fun) to learn when you have context.  If you're just starting out and don't know very much, I recommend downloading <a href="https://addons.mozilla.org/en-US/firefox/addon/rikaichan/" title="rikaichan :: Add-ons for Firefox">Rikaichan</a>, a mouseover translator for Firefox, and then visiting some Japanese websites related to things you're interested in.  There are other similar extensions for other browsers.  Also, download a Japanese dictionary app to your phone, and look for a kanji handwriting recognition app (Google translate is pretty good at it).  Having fun is the most effective way to learn!</li>
 </ul>
     <label><button class="show-help hidden"></button>Close Help ✕</label>
     <div id="help-end"></div>

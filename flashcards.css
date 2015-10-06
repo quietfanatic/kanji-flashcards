@@ -363,6 +363,9 @@ input[type=checkbox] {
     border-top: 1px solid;
     clear: both;
 }
+#import-section {
+    border-bottom: 1px solid;
+}
 .db-header {
     height: 1.7em;
     line-height: 1.7em;
@@ -398,15 +401,13 @@ input[type=checkbox] {
     display: none;
     clear: both;
 }
-#deck-builder > .db-section {
-    border-bottom: 1px solid;
-}
 .hide-db-section:checked + .db-section .db-body {
     display: block;
 }
 .grade-select {
     font-size: 200%;
     text-align: left;
+    padding-left: 0.3em;
 }
 .grade-select > div {
     display: inline-block;
@@ -415,6 +416,9 @@ input[type=checkbox] {
     text-align: center;
     color: #989898;
     cursor: pointer;
+}
+.grade-select > div.t {
+    margin-right: 1.4em;
 }
 .theme-deepforest .grade-select > div {
     color: #889088;
@@ -452,8 +456,10 @@ input[type=checkbox] {
 }
 #help > label {
     margin: -1em;
+    margin-top: 0em;
     padding: 1.2em;
     padding-right: 1.5em;
+    padding-top: 0.2em;
     float: right;
     text-align: right;
 }
