@@ -446,12 +446,12 @@ input[type=checkbox] {
 #help {
     position: relative;
     z-index: 5;
-    width: 32em;
+    width: 31em;
     margin: auto;
     margin-top: 0.5em;
     margin-bottom: 0.5em;
-    padding-left: 1em;
-    padding-right: 1em;
+    padding-left: 0.5em;
+    padding-right: 0.5em;
     text-align: left;
 }
 #help > label {
