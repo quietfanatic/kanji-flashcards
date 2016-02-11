@@ -18,6 +18,8 @@ var study_mode = false;
 var deck_builder = false;
 var keyboard_tutorial = 0;
 var show_help = false;
+ // Blank screen briefly between cards
+var blackout = null;
 
 ///// Actions /////
 
@@ -100,6 +102,7 @@ function yes () {
     show_tutorial = false;
     if (keyboard_tutorial == 1) keyboard_tutorial = 2;
     save_deck();
+    blackout = true;
     draw();
     return false;  // Prevent click from cascading to flip()
 }
@@ -119,6 +122,7 @@ function no () {
     show_tutorial = false;
     if (keyboard_tutorial == 1) keyboard_tutorial = 2;
     save_deck();
+    blackout = true;
     draw();
     return false;
 }
@@ -246,6 +250,13 @@ function update_display () {
             $("#continue")[0].disabled = false;
             $("#continue-label").removeClass("aclickable");
         }
+    }
+    else if (blackout) {
+        $("#finished, #deck-builder, #card, #status, #bottom-status, #links-box, #notes-box").addClass("hidden");
+        setTimeout(function(){
+            blackout = false;
+            update_display();
+        }, 300);
     }
     else {  // Show card
         $("#finished, #deck-builder").addClass("hidden");
