@@ -52,7 +52,7 @@ input[type=checkbox] { vertical-align:middle; }
 #settings-show .settings-half { text-align:left; }
 .settings-label { margin-left:1em; }
 #settings-show input { margin-left:2em; }
-#blackout-delay { width:3em; }
+#blackout-delay { width:3em; cursor:auto; }
 #settings-style select { margin-right:0.2em; height:2em; vertical-align:middle; font-size:100%; }
 #acknowledgements { margin-top:1em; font-size:70%; font-style:italic; max-height:8em; }
 
