@@ -668,6 +668,7 @@ function initialize (data) {
     $("#start-over").click(start_over);
     $("#finished-new").click(start_deck_builder);
     $("#settings-show input").change(function(){ save_settings(); update_display(); });
+    $("#blackout-delat").change(function(){ save_settings(); });
     $("#settings-style select").change(function(){ save_settings(); update_style(); });
     $("#deck-create").click(function(){
         stop_deck_builder();
