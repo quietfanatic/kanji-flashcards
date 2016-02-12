@@ -1,506 +1,129 @@
 
  /* z-indexes
-    1: bottom-status
-    2: screen-left, screen-right
-    3: card, status
-    4: screen
-    5: control, notes, links, help
+    1:bottom-status
+    2:screen-left, screen-right
+    3:card, status
+    4:screen
+    5:control, notes, links, help
  */
 
  /* Wrapper */
-.theme-paper {
-    background-color: #ffffff;
-    color: #000000;
-    font-family: "Georgia", "Droid Serif", "Bitstream Charter", serif;
-}
-.theme-deepforest {
-    background-color: #0b0800;
-    color: #f7fff7;
-    font-family: "Georgia", "Droid Serif", "Bitstream Charter", serif;
-}
-.theme-paper a {
-    color: #0000ee;
-    cursor: pointer;
-}
-.theme-deepforest a {
-    color: #6fff4f;
-    text-decoration: none;
-    cursor: pointer;
-}
-.theme-paper a:visited,
-.theme-paper a.visited {
-    color: #551a8b;
-}
-.theme-deepforest a:visited,
-.theme-deepforest a.visited {
-    color: #9fcf2f;
-}
-.theme-deepforest a:hover {
-    text-decoration: underline;
-}
-.theme-paper a:focus, .theme-paper a:active {
-    color: #ee0000;
-}
-.theme-deepforest a:focus, .theme-deepforest a:active {
-    outline: none;
-    text-decoration: underline;
-    color: #ffbf6f;
-}
-.font-gothic .jp {
-    font-family: sans-serif;
-}
-.font-mincho .jp {
-    font-family: serif;
-}
+.theme-paper { background-color:#ffffff; color:#000000; font-family:"Georgia", "Droid Serif", "Bitstream Charter", serif; }
+.theme-deepforest { background-color:#0b0800; color:#f7fff7; font-family:"Georgia", "Droid Serif", "Bitstream Charter", serif; }
+.theme-paper a { color:#0000ee; cursor:pointer; }
+.theme-deepforest a { color:#6fff4f; text-decoration:none; cursor:pointer; }
+.theme-paper a:visited, .theme-paper a.visited { color:#551a8b; }
+.theme-deepforest a:visited, .theme-deepforest a.visited { color:#9fcf2f; }
+.theme-deepforest a:hover { text-decoration:underline; }
+.theme-paper a:focus, .theme-paper a:active { color:#ee0000; }
+.theme-deepforest a:focus, .theme-deepforest a:active { outline:none; text-decoration:underline; color:#ffbf6f; }
+.font-gothic .jp { font-family:sans-serif; }
+.font-mincho .jp { font-family:serif; }
 
-body {
-    margin: 0;
-    padding: 0.4em;
-    padding-bottom: 1em;
-    text-align: center;
-    font-size: 16px;
-}
+body { margin:0; padding:0.4em; padding-bottom:1em; text-align:center; font-size:16px; }
 
  /* Misc */
-.hidden {
-    display: none;
-}
-.hidden#kanji-outer {
-    display: block;
-    visibility: hidden;
-}
-.clickable, label, label > * {
-    cursor: pointer;
-}
-label.aclickable, label.aclickable > * {
-    cursor: auto;
-}
-.okurigana {
-    color: #6f6f6f;
-}
-.theme-deepforest .okurigana {
-    color: #909890;
-}
-input[type=checkbox] {
-    vertical-align: middle;
-}
+.hidden { display:none; }
+.hidden#kanji-outer { display:block; visibility:hidden; }
+.clickable, label, label > * { cursor:pointer; }
+label.aclickable, label.aclickable > * { cursor:auto; }
+.okurigana { color:#6f6f6f; }
+.theme-deepforest .okurigana { color:#909890; }
+input[type=checkbox] { vertical-align:middle; }
 
  /* Control block */
-#control {
-    width: 32em;
-    margin-left: auto;
-    margin-right: auto;
-    border-top: 1px solid;
-    border-bottom: 1px solid;
-    cursor: auto;
-    position: relative;
-    z-index: 5;
-}
-#control-hider {
-    display: none;
-}
-#control-header {
-    height: 1.7em;
-    line-height: 1.7em;
-    padding-left: 0.4em;
-    padding-right: 0.4em;
-    text-align: center;
-}
-#title {
-    float: left;
-    font-weight: bold;
-    min-width: 8em;
-    text-align: left;
-}
-#control-label {
-    float: right;
-    margin: -1em;
-    padding: 1em;
-    min-width: 8em;
-    text-align: right;
-}
-#control-label:before {
-    content: "Show ";
-}
-#control-label:after {
-    content: " ▼";
-}
-#control-hider:checked ~ #control-header #control-label:before {
-    content: "Hide ";
-}
-#control-hider:checked ~ #control-header #control-label:after {
-    content: " ▲";
-}
-#control-body {
-    display: none;
-    padding-top: 0.2em;
-    padding-bottom: 0.4em;
-    text-align: center;
-    clear: both;
-}
-#control-hider:checked ~ #control-body {
-    display: block;
-}
-#control-body > label {
-    display: inline-block;
-    padding: 1em;
-    padding-top: 0.5em;
-    padding-bottom: 0.5em;
-    vertical-align: middle;
-}
-#control-body > label > button {
-    min-width: 7.5em;
-    height: 2em;
-    font-size: 100%;  /* Otherwise this is browser-dependent. */
-}
-#settings-show {
-    clear: both;
-}
-.settings-half {
-    display: inline-block;
-    width: 14em;
-    margin-top: 0.4em;
-    margin-bottom: 0.4em;
-}
-.settings-half > label {
-    display: block;
-}
-#settings-show .settings-half {
-    text-align: left;
-}
-.settings-label {
-    margin-left: 1em;
-}
-#settings-show input {
-    margin-left: 2em;
-}
-#settings-style select {
-    margin-right: 0.2em;
-    height: 2em;
-    vertical-align: middle;
-    font-size: 100%;
-}
-#acknowledgements {
-    margin-top: 1em;
-    font-size: 70%;
-    font-style: italic;
-    max-height: 8em;
-}
+#control { width:32em; margin-left:auto; margin-right:auto; border-top:1px solid; border-bottom:1px solid; cursor:auto; position:relative; z-index:5; }
+#control-hider { display:none; }
+#control-header { height:1.7em; line-height:1.7em; padding-left:0.4em; padding-right:0.4em; text-align:center; }
+#title { float:left; font-weight:bold; min-width:8em; text-align:left; }
+#control-label { float:right; margin:-1em; padding:1em; min-width:8em; text-align:right; }
+#control-label:before { content:"Show "; }
+#control-label:after { content:" ▼"; }
+#control-hider:checked ~ #control-header #control-label:before { content:"Hide "; }
+#control-hider:checked ~ #control-header #control-label:after { content:" ▲"; }
+#control-body { display:none; padding-top:0.2em; padding-bottom:0.4em; text-align:center; clear:both; }
+#control-hider:checked ~ #control-body { display:block; }
+#control-body > label { display:inline-block; padding:1em; padding-top:0.5em; padding-bottom:0.5em; vertical-align:middle; }
+ /* font-size is browser dependent unless we set it. */
+#control-body > label > button { min-width:7.5em; height:2em; font-size:100%; }
+#settings-show { clear:both; }
+.settings-half { display:inline-block; width:14em; margin-top:0.4em; margin-bottom:0.4em; }
+.settings-half > label { display:block; }
+#settings-show .settings-half { text-align:left; }
+.settings-label { margin-left:1em; }
+#settings-show input { margin-left:2em; }
+#settings-style select { margin-right:0.2em; height:2em; vertical-align:middle; font-size:100%; }
+#acknowledgements { margin-top:1em; font-size:70%; font-style:italic; max-height:8em; }
 
  /* Status, tutorial */
-#status {
-    font-style: italic;
-    position: relative;
-    z-index: 3;
-    padding: 1em;
-    max-height: 4em;  /* Disable Android Chrome font boosting */
-}
-#bottom-status {
-    font-style: italic;
-    position: relative;
-    z-index: 1;
-    padding: 0.5em;
-}
-.bottom-symbol {
-    display: inline-block;
-    font-style: normal;
-    font-size: 200%;
-    width: 4em;
-    vertical-align: middle;
-}
-#bottom-divider {
-    display: inline-block;
-    margin-top: 0.5em;
-    height: 5em;
-    width: 0;
-    border-left: 1px dashed;
-    vertical-align: middle;
-}
+ /* set max-height to disable Chrome font boosting */
+#status { font-style:italic; position:relative; z-index:3; padding:1em; max-height:4em; }
+#bottom-status { font-style:italic; position:relative; z-index:1; padding:0.5em; }
+.bottom-symbol { display:inline-block; font-style:normal; font-size:200%; width:4em; vertical-align:middle; }
+#bottom-divider { display:inline-block; margin-top:0.5em; height:5em; width:0; border-left:1px dashed; vertical-align:middle; }
  /* Card */
-#card {
-    width: 32em;
-    margin: auto;
-    position: relative;
-    z-index: 3;
-}
-#kanji-outer {
-    text-align: center;
-}
-#kanji {
-    font-size: 1000%;
-}
-.select-barrier {
-    display: inline-block;
-    width: 0em;
-    height: 0em;
-    overflow: hidden;
-}
-.card-field {
-    padding: 0.2em;
-    font-size: 200%;
-    width: 16em;
-}
-.card-field:empty {
-    padding: 0em;
-}
-.card-field.jp {
-    word-spacing: 0.5em;
-}
-.card-field.jp > span {
-    white-space: pre;
-}
-#notes-box {
-    position: relative;
-    z-index: 5;
-    width: 32em;
-    margin: auto;
-    padding: 0.5em;
-    cursor: auto;
-}
-#notes {
-    display: block;
-    margin-left: auto;
-    margin-right: auto;
-    width: 16em;
-    resize: both;
-}
-#links-box {
-    position: relative;
-    z-index: 5;
-    width: 32em;
-    margin: auto;
-    cursor: auto;
-}
-#links-box form {
-    display: inline;
-}
-#links-box a {
-    display: inline-block;
-    padding: 0.5em;
-    cursor: pointer;
-}
-#links-box img {
-    width: 32px;
-    height: 32px;
-    margin: 0.5em;
-}
-#buttons button {
-    font-size: 400%;
-    margin-top: 1em;
-    width: 1.4em;
-    height: 1.4em;
-    cursor: pointer;
-}
-#no {
-    float: left;
-    margin-left: 0.1em;
-}
-#yes {
-    float: right;
-    margin-right: 0.1em;
-}
+#card { width:32em; margin:auto; position:relative; z-index:3; }
+#kanji-outer { text-align:center; }
+#kanji { font-size:1000%; }
+.select-barrier { display:inline-block; width:0em; height:0em; overflow:hidden; }
+.card-field { padding:0.2em; font-size:200%; width:16em; }
+.card-field:empty { padding:0em; }
+.card-field.jp { word-spacing:0.5em; }
+.card-field.jp > span { white-space:pre; }
+#notes-box { position:relative; z-index:5; width:32em; margin:auto; padding:0.5em; cursor:auto; }
+#notes { display:block; margin-left:auto; margin-right:auto; width:16em; resize:both; }
+#links-box { position:relative; z-index:5; width:32em; margin:auto; cursor:auto; }
+#links-box form { display:inline; }
+#links-box a { display:inline-block; padding:0.5em; cursor:pointer; }
+#links-box img { width:32px; height:32px; margin:0.5em; }
+#buttons button { font-size:400%; margin-top:1em; width:1.4em; height:1.4em; cursor:pointer; }
+#no { float:left; margin-left:0.1em; }
+#yes { float:right; margin-right:0.1em; }
  /* Finish screen */
-#finished {
-    width: 32em;
-    margin-top: -1em;
-    margin-left: auto;
-    margin-right: auto;
-    text-align: center;
-}
-#finished > label {
-    display: inline-block;
-    padding: 1em;
-}
-#finished > label > button {
-    min-width: 7.5em;
-    height: 2em;
-    font-size: 100%;
-}
-.finished-half {
-    display: inline-block;
-    width: 14em;
-    margin-top: 1em;
-    margin-bottom: 1em;
-    vertical-align: top;
-}
-#correct, #incorrect, #old-correct {
-    margin-left: 0.4em;
-    margin-right: 0.4em;
-    margin-top: 0.2em;
-    margin-bottom: 0.2em;
-    font-size: 150%;
-    letter-spacing: 0.1em;
-}
-#old-correct {
-    padding-top: 0.2em;
-    border-top: 1px solid;
-}
-#old-correct:empty {
-    border-top: none;
-}
+#finished { width:32em; margin-top:-1em; margin-left:auto; margin-right:auto; text-align:center; }
+#finished > label { display:inline-block; padding:1em; }
+#finished > label > button { min-width:7.5em; height:2em; font-size:100%; }
+.finished-half { display:inline-block; width:14em; margin-top:1em; margin-bottom:1em; vertical-align:top; }
+#correct, #incorrect, #old-correct { margin-left:0.4em; margin-right:0.4em; margin-top:0.2em; margin-bottom:0.2em; font-size:150%; letter-spacing:0.1em; }
+#old-correct { padding-top:0.2em; border-top:1px solid; }
+#old-correct:empty { border-top:none; }
  /* Deck Builder */
-#deck-builder {
-    width: 32em;
-    margin-top: 0;
-    margin-left: auto;
-    margin-right: auto;
-    text-align: center;
-    cursor: auto;
-}
-#deck-builder > label {
-    display: inline-block;
-    padding: 1em;
-}
-#deck-builder > label > button {
-    min-width: 5em;
-    height: 2em;
-    font-size: 100%;
-}
-.hide-db-section {
-    display: none;
-}
-.db-section {
-    border-top: 1px solid;
-    clear: both;
-}
-#import-section {
-    border-bottom: 1px solid;
-}
-.db-header {
-    height: 1.7em;
-    line-height: 1.7em;
-}
-.db-title {
-    float: left;
-    min-width: 8em;
-    text-align: left;
-    padding-left: 0.2em;
-    vertical-align: middle;
-}
-#import-section .db-title {
-    margin-left: 1.6em;
-}
-.db-count {
-    display: inline-block;
-    vertical-align: middle;
-}
-.db-label {
-    float: right;
-    padding-right: 0.4em;
-    vertical-align: middle;
-    min-width: 10em;
-    text-align: right;
-}
-.db-label:after {
-    content: " ▼";
-}
-.hide-db-section:checked + .db-section .db-label:after {
-    content: " ▲";
-}
-.db-body {
-    display: none;
-    clear: both;
-}
-.hide-db-section:checked + .db-section .db-body {
-    display: block;
-}
-.grade-select {
-    font-size: 200%;
-    text-align: left;
-    padding-left: 0.3em;
-}
-.grade-select > div {
-    display: inline-block;
-    width: 1.4em;
-    height: 1.4em;
-    text-align: center;
-    color: #989898;
-    cursor: pointer;
-}
-.grade-select > div.t {
-    margin-right: 1.4em;
-}
-.theme-deepforest .grade-select > div {
-    color: #889088;
-}
-.grade-select > div.use {
-    color: inherit;
-}
-#import-buttons > label {
-    display: inline-block;
-    padding: 1em;
-    margin-top: -1em;
-    padding-bottom: 0.5em;
-}
-#import-buttons > label > button {
-    height: 2em;
-    font-size: 100%;
-}
-#import-text {
-    width: 31em;
-    height: 8em;
-    margin-bottom: 0.5em;
-}
+#deck-builder { width:32em; margin-top:0; margin-left:auto; margin-right:auto; text-align:center; cursor:auto; }
+#deck-builder > label { display:inline-block; padding:1em; }
+#deck-builder > label > button { min-width:5em; height:2em; font-size:100%; }
+.hide-db-section { display:none; }
+.db-section { border-top:1px solid; clear:both; }
+#import-section { border-bottom:1px solid; }
+.db-header { height:1.7em; line-height:1.7em; }
+.db-title { float:left; min-width:8em; text-align:left; padding-left:0.2em; vertical-align:middle; }
+#import-section .db-title { margin-left:1.6em; }
+.db-count { display:inline-block; vertical-align:middle; }
+.db-label { float:right; padding-right:0.4em; vertical-align:middle; min-width:10em; text-align:right; }
+.db-label:after { content:" ▼"; }
+.hide-db-section:checked + .db-section .db-label:after { content:" ▲"; }
+.db-body { display:none; clear:both; }
+.hide-db-section:checked + .db-section .db-body { display:block; }
+.grade-select { font-size:200%; text-align:left; padding-left:0.3em; }
+.grade-select > div { display:inline-block; width:1.4em; height:1.4em; text-align:center; color:#989898; cursor:pointer; }
+.grade-select > div.t { margin-right:1.4em; }
+.theme-deepforest .grade-select > div { color:#889088; }
+.grade-select > div.use { color:inherit; }
+#import-buttons > label { display:inline-block; padding:1em; margin-top:-1em; padding-bottom:0.5em; }
+#import-buttons > label > button { height:2em; font-size:100%; }
+#import-text { width:31em; height:8em; margin-bottom:0.5em; }
 
  /* Help */
-#help {
-    position: relative;
-    z-index: 5;
-    width: 31em;
-    margin: auto;
-    margin-top: 0.5em;
-    margin-bottom: 0.5em;
-    padding-left: 0.5em;
-    padding-right: 0.5em;
-    text-align: left;
-}
-#help > label {
-    margin: -1em;
-    margin-top: 0em;
-    padding: 1.2em;
-    padding-right: 1.5em;
-    padding-top: 0.2em;
-    float: right;
-    text-align: right;
-}
-#help > h3 {
-    text-align: center;
-    clear: both;
-}
-#help p {
-    white-space: pre-wrap;
-}
-#help li {
-    margin-bottom: 0.2em;
-    white-space: pre-wrap;
-}
-#help > p + ul {
-    margin-top: -0.6em;
-}
-#help-end {
-    clear: both;
-}
+#help { position:relative; z-index:5; width:31em; margin:auto; margin-top:0.5em; margin-bottom:0.5em; padding-left:0.5em; padding-right:0.5em; text-align:left; }
+#help > label { margin:-1em; margin-top:0em; padding:1.2em; padding-right:1.5em; padding-top:0.2em; float:right; text-align:right; }
+#help > h3 { text-align:center; clear:both; }
+#help p { white-space:pre-wrap; }
+#help li { margin-bottom:0.2em; white-space:pre-wrap; }
+#help > p + ul { margin-top:-0.6em; }
+#help-end { clear:both; }
 
  /* Screen-wide click areas */
-#screen {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    top: 3.5em;  /* Dodge Android Chrome's ambiguity-zoom with #control-label */
-    z-index: 4;
-}
-#screen-left, #screen-right {
-    display: block;
-    position: fixed;
-    top: 16em;
-    bottom: 0;
-    width: 50%;
-    z-index: 2;
-}
-#screen-left {
-    left: 0;
-}
-#screen-right {
-    right: 0;
-}
+ /* Set top kinda low to dodge Android Chrome's ambiguity-zoom with #control-label */
+#screen { position:fixed; left:0; right:0; bottom:0; top:3.5em; z-index:4; }
+#screen-left, #screen-right { display:block; position:fixed; top:16em; bottom:0; width:50%; z-index:2; }
+#screen-left { left:0; }
+#screen-right { right:0; }
