@@ -86,6 +86,7 @@ function yes () {
     if (deck_builder) return;
     if (!study_mode && !flipped) return true;
     $("#yes").blur();
+    if (keyboard_tutorial == 1) keyboard_tutorial = 2;
     if (study_mode) {
         if (correct.length == deck.length - 1) {
             start_deck_builder();
@@ -100,7 +101,6 @@ function yes () {
     save_notes(deck[correct.length + incorrect.length]);
     correct += deck[correct.length + incorrect.length];
     show_tutorial = false;
-    if (keyboard_tutorial == 1) keyboard_tutorial = 2;
     save_deck();
     if (+$("#blackout-delay").val() > 0)
         blackout = true;
@@ -110,6 +110,7 @@ function yes () {
 function no () {
     if (deck_builder) return;
     $("#no").blur();
+    if (keyboard_tutorial == 1) keyboard_tutorial = 2;
     if (study_mode) {
         if (correct.length == 0) {
             start_deck_builder();
@@ -121,7 +122,6 @@ function no () {
     save_notes(deck[correct.length + incorrect.length]);
     incorrect += deck[correct.length + incorrect.length];
     show_tutorial = false;
-    if (keyboard_tutorial == 1) keyboard_tutorial = 2;
     save_deck();
     if (+$("#blackout-delay").val() > 0)
         blackout = true;
