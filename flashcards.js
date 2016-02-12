@@ -216,7 +216,7 @@ function update_display () {
         $(".show-help").text("Show Help");
     }
     if (deck_builder) {  // Show deck builder
-        $("#card, #finished, #notes-box, #links-box").addClass("hidden");
+        $("#card, #finished").addClass("hidden");
         $("#buttons, #screen-areas").addClass("hidden");
         $("#screen").addClass("hidden");
         $("#yes, #no, #screen").off("click");
@@ -224,14 +224,14 @@ function update_display () {
         $("#deck-builder").removeClass("hidden");
     }
     else if (show_help) {  // Help can show together with deck builder
-        $("#card, #finished, #notes-box, #links-box").addClass("hidden");
+        $("#card, #finished").addClass("hidden");
         $("#buttons, #screen-areas").addClass("hidden");
         $("#screen").addClass("hidden");
         $("#yes, #no, #screen").off("click");
         $("#status, #bottom-status").addClass("hidden");
     }
     else if (deck_i == deck.length) {  // Show finished screen
-        $("#card, #deck-builder, #notes-box, #links-box, #bottom-status").addClass("hidden");
+        $("#card, #deck-builder, #bottom-status").addClass("hidden");
         $("#finished").removeClass("hidden");
         $("#buttons, #screen-areas").addClass("hidden");
         $("#screen").addClass("hidden");
@@ -254,7 +254,7 @@ function update_display () {
         }
     }
     else if (blackout) {
-        $("#finished, #deck-builder, #card, #status, #bottom-status, #links-box, #notes-box").addClass("hidden");
+        $("#finished, #deck-builder, #card, #status, #bottom-status").addClass("hidden");
         setTimeout(function(){
             blackout = false;
             update_display();
