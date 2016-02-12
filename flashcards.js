@@ -685,7 +685,7 @@ function initialize (data) {
         if (used) e.preventDefault();
     });
      // Don't react to keypresses while typing other places
-    $("#notes, #deck-builder").keydown(function(event){ event.stopPropagation(); });
+    $("#control-body, #notes, #deck-builder").keydown(function(event){ event.stopPropagation(); });
     load_deck();
     $("#status").text("Everything's ready.").addClass("hidden");
     draw();
