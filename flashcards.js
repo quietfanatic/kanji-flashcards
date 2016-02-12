@@ -11,7 +11,7 @@ var correct = "";
 var incorrect = "";
 var old_correct = "";  // Keep these to make the user proud
  // Deck is indexed by correct.length + incorrect.length :)
-var flipped = false;  // Currently not saved in localStorage.  TODO: make it be.
+var flipped = false;  // Currently not saved in localStorage.  TODO: make it be?
 
 var show_tutorial = true;
 var study_mode = false;
@@ -102,7 +102,8 @@ function yes () {
     show_tutorial = false;
     if (keyboard_tutorial == 1) keyboard_tutorial = 2;
     save_deck();
-    blackout = true;
+    if (+$("#blackout-delay").val() > 0)
+        blackout = true;
     draw();
     return false;  // Prevent click from cascading to flip()
 }
@@ -122,7 +123,8 @@ function no () {
     show_tutorial = false;
     if (keyboard_tutorial == 1) keyboard_tutorial = 2;
     save_deck();
-    blackout = true;
+    if (+$("#blackout-delay").val() > 0)
+        blackout = true;
     draw();
     return false;
 }
@@ -256,7 +258,7 @@ function update_display () {
         setTimeout(function(){
             blackout = false;
             update_display();
-        }, 300);
+        }, +$("#blackout-delay").val() * 1000);
     }
     else {  // Show card
         $("#finished, #deck-builder").addClass("hidden");
@@ -440,6 +442,8 @@ function save_settings () {
         if ($("#back-notes")[0].checked) back += " notes";
         if ($("#back-links")[0].checked) back += " links";
         localStorage.setItem("kanji-flashcards.show-back", back);
+        var delay = $("#blackout-delay").val();
+        localStorage.setItem("kanji-flashcards.blackout-delay", delay);
         var theme = $("#theme-select").val();
         localStorage.setItem("kanji-flashcards.theme", theme);
         var font = $("#font-select").val();
@@ -468,6 +472,10 @@ function load_settings () {
             $("#back-meanings")[0].checked = !!back.match(/\bmeanings\b/);
             $("#back-notes")[0].checked = !!back.match(/\bnotes\b/);
             $("#back-links")[0].checked = !!back.match(/\blinks\b/);
+        }
+        var delay = localStorage.getItem("kanji-flashcards.blackout-delay");
+        if (delay != null && delay > 0 && delay < 2.0) {
+            $("#blackout-delay").val(delay);
         }
         var theme = localStorage.getItem("kanji-flashcards.theme");
         if (theme && valid_theme(theme)) {
