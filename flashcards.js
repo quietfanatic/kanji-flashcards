@@ -196,15 +196,14 @@ function export_deck () {
 var current = "";
 
 function update_display () {
-    function show_if_checked (elem, check) {
-        var checks = $(check);
-        for (var i = 0; i < checks.length; i++) {
-            if ($(check)[i].checked) {
-                $(elem).removeClass("hidden");
-                return;
-            }
+    var show_checks = $("#settings-show input");
+    for (var i = 0; i < show_checks.length; i++) {
+        if (show_checks[i].checked) {
+            $("body").addClass(show_checks[i].id);
         }
-        $(elem).addClass("hidden");
+        else {
+            $("body").removeClass(show_checks[i].id);
+        }
     }
     var deck_i = correct.length + incorrect.length;
     if (show_help) {
@@ -295,38 +294,20 @@ function update_display () {
         }
          // Select which fields are visible
         if (study_mode) {
-            show_if_checked("#kanji-outer", "#front-kanji, #back-kanji");
-            show_if_checked("#on-yomi", "#front-on-yomi, #back-on-yomi");
-            show_if_checked("#kun-yomi", "#front-kun-yomi, #back-kun-yomi");
-            show_if_checked("#nanori", "#front-nanori, #back-nanori");
-            show_if_checked("#meanings", "#front-meanings, #back-meanings");
-            show_if_checked("#notes-box", "#front-notes, #back-notes");
-            show_if_checked("#links-box", "#front-links, #back-links");
+            $("#card").addClass("back").addClass("front");
             $("#buttons, #screen-areas").removeClass("hidden");
             $("#yes").off("click").click(yes).text(deck_i == deck.length - 1 ? "◻" : "▷");
             $("#no").off("click").click(no).text(deck_i == 0 ? "◻" : "◁");
             $("#screen").off("click").addClass("hidden");
         }
         else if (!flipped) {  // front
-            show_if_checked("#kanji-outer", "#front-kanji");
-            show_if_checked("#on-yomi", "#front-on-yomi");
-            show_if_checked("#kun-yomi", "#front-kun-yomi");
-            show_if_checked("#nanori", "#front-nanori");
-            show_if_checked("#meanings", "#front-meanings");
-            show_if_checked("#notes-box", "#front-notes");
-            show_if_checked("#links-box", "#front-links");
+            $("#card").removeClass("back").addClass("front");
             $("#buttons, #screen-areas").addClass("hidden");
             $("#yes, #no").off("click");
             $("#screen").off("click").click(flip).removeClass("hidden");
         }
         else {  // back
-            show_if_checked("#kanji-outer", "#back-kanji");
-            show_if_checked("#on-yomi", "#back-on-yomi");
-            show_if_checked("#kun-yomi", "#back-kun-yomi");
-            show_if_checked("#nanori", "#back-nanori");
-            show_if_checked("#meanings", "#back-meanings");
-            show_if_checked("#notes-box", "#back-notes");
-            show_if_checked("#links-box", "#back-links");
+            $("#card").removeClass("front").addClass("back");
             $("#buttons, #screen-areas").removeClass("hidden");
             $("#yes").off("click").click(yes).text("〇");
             $("#no").off("click").click(no).text("✕");

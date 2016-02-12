@@ -64,22 +64,39 @@ input[type=checkbox] { vertical-align:middle; }
 #bottom-divider { display:inline-block; margin-top:0.5em; height:5em; width:0; border-left:1px dashed; vertical-align:middle; }
  /* Card */
 #card { width:32em; margin:auto; position:relative; z-index:3; }
-#kanji-outer { text-align:center; }
+#kanji-outer { visibility:hidden; text-align:center; }
 #kanji { font-size:1000%; }
 .select-barrier { display:inline-block; width:0em; height:0em; overflow:hidden; }
 .card-field { padding:0.2em; font-size:200%; width:16em; }
 .card-field:empty { padding:0em; }
 .card-field.jp { word-spacing:0.5em; }
 .card-field.jp > span { white-space:pre; }
-#notes-box { position:relative; z-index:5; width:32em; margin:auto; padding:0.5em; cursor:auto; }
-#notes { display:block; margin-left:auto; margin-right:auto; width:16em; resize:both; }
-#links-box { position:relative; z-index:5; width:32em; margin:auto; cursor:auto; }
-#links-box form { display:inline; }
-#links-box a { display:inline-block; padding:0.5em; cursor:pointer; }
-#links-box img { width:32px; height:32px; margin:0.5em; }
+#on-yomi { display:none; }
+#kun-yomi { display:none; }
+#nanori { display:none; }
+#meanings { display:none; }
+#notes { display:none; margin-left:auto; margin-right:auto; margin-top:0.5em; margin-bottom:0.5em; width:16em; resize:both; }
+#links { display:none; position:relative; z-index:5; width:32em; margin:auto; cursor:auto; }
+#links form { display:inline; }
+#links a { display:inline-block; padding:0.5em; cursor:pointer; }
+#links img { width:32px; height:32px; margin:0.5em; }
 #buttons button { font-size:400%; margin-top:1em; width:1.4em; height:1.4em; cursor:pointer; }
 #no { float:left; margin-left:0.1em; }
 #yes { float:right; margin-right:0.1em; }
+.front-kanji .front #kanji-outer { visibility:visible; }
+.back-kanji .back #kanji-outer { visibility:visible; }
+.front-on-yomi .front #on-yomi { display:block; }
+.back-on-yomi .back #on-yomi { display:block; }
+.front-kun-yomi .front #kun-yomi { display:block; }
+.back-kun-yomi .back #kun-yomi { display:block; }
+.front-nanori .front #nanori { display:block; }
+.back-nanori .back #nanori { display:block; }
+.front-meanings .front #meanings { display:block; }
+.back-meanings .back #meanings { display:block; }
+.front-notes .front #notes { display:block; }
+.back-notes .back #notes { display:block; }
+.front-links .front #links { display:block; }
+.back-links .back #links { display:block; }
  /* Finish screen */
 #finished { width:32em; margin-top:-1em; margin-left:auto; margin-right:auto; text-align:center; }
 #finished > label { display:inline-block; padding:1em; }
