@@ -210,14 +210,19 @@ function set_bottom_status (id) {
     $("#bottom-status").removeClass("hidden");
 }
 function update_display () {
+     // Set style
+    var theme = $("#theme-select").val();
+    if (!valid_theme(theme))
+        theme = "paper";
+    var font = $("#font-select").val();
+    if (!valid_font(font))
+        font = "gothic";
+    $("body").attr("class", "theme-" + theme + " font-" + font);
      // Show/hide front and back elements
     var show_checks = $("#settings-show input");
     for (var i = 0; i < show_checks.length; i++) {
         if (show_checks[i].checked) {
             $("body").addClass(show_checks[i].id);
-        }
-        else {
-            $("body").removeClass(show_checks[i].id);
         }
     }
     var deck_i = correct.length + incorrect.length;
@@ -275,15 +280,17 @@ function update_display () {
         if (deck[deck_i] != current) {
             current = deck[deck_i];
             var def = dictionary[deck[deck_i]];
-            $("#kanji").html(def.kanji);
             $("#links-wwwjdic-kanji").val(def.kanji);
             $("#links-wiktionary").attr("href", "https://ja.wiktionary.org/wiki/" + def.kanji);
             $("#links-tatoeba").attr("href", "http://tatoeba.org/eng/sentences/search?query=" + def.kanji + "&from=jpn&to=eng&orphans=&sort=random");
-            $("#on-yomi").html(def.onyomi);
-            $("#kun-yomi").html(def.kunyomi);
-            $("#nanori").html(def.nanori);
-            $("#meanings").html(def.meanings);
             load_notes(def.kanji);
+            var content = $("#card-template").html().
+                replace("{kanji}", def.kanji).
+                replace("{on-yomi}", def.onyomi).
+                replace("{kun-yomi}", def.kunyomi).
+                replace("{nanori}", def.nanori).
+                replace("{meanings}", def.meanings);
+            $("#card-content").html(content);
         }
          // Select which fields are visible
         if (study_mode) {
@@ -482,22 +489,11 @@ function valid_font (font) {
     return font.match(/^(?:gothic|mincho)$/);
 }
 
-function update_style () {
-    var theme = $("#theme-select").val();
-    if (!valid_theme(theme))
-        theme = "paper";
-    var font = $("#font-select").val();
-    if (!valid_font(font))
-        font = "gothic";
-    $("body").attr("class", "theme-" + theme + " font-" + font);
-}
-
-
 ///// Init /////
 
 $(document).ready(function(){
     load_settings();
-    update_style();
+    update_display();
     set_status("#status-loading");
     $.ajax({
         url: "dictionary",
@@ -652,8 +648,8 @@ function initialize (data) {
     $("#start-over").click(start_over);
     $("#finished-new").click(start_deck_builder);
     $("#settings-show input").change(function(){ save_settings(); update_display(); });
-    $("#blackout-delat").change(function(){ save_settings(); });
-    $("#settings-style select").change(function(){ save_settings(); update_style(); });
+    $("#blackout-delay").change(function(){ save_settings(); });
+    $("#settings-style select").change(function(){ save_settings(); update_display(); });
     $("#deck-create").click(function(){
         stop_deck_builder();
         create_deck();
