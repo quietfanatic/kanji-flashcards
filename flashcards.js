@@ -189,8 +189,27 @@ function study_done () {
     update_display();
 }
 
-
 ///// Display /////
+
+function click_wwwjdic (event) {
+    $("#wwwjdic-kanji").val(event.target.getAttribute("data-kanji"));
+    $("#wwwjdic-form").submit();
+}
+function generate_card_html (kanji) {
+    var def = dictionary[kanji];
+    var template = $("#card-template").html();
+    return "<div>" + template.
+        replace(/\{kanji}/g, def.kanji).
+        replace("{on-yomi}", def.onyomi).
+        replace("{kun-yomi}", def.kunyomi).
+        replace("{nanori}", def.nanori).
+        replace("{meanings}", def.meanings).
+        replace(/\{href}/g, "href") +
+        "</div>";
+}
+function activate_card_links () {
+    $(".links-wwwjdic").click(click_wwwjdic);
+}
 
  // For change-optimization only
 var current = "";
@@ -232,16 +251,13 @@ function update_display () {
         var template = $("#card-template").html();
         var study_cards_html = "";
         for (var i = 0; i < study_deck.length; i++) {
-            var def = dictionary[study_deck[i]];
-            study_cards_html += "<div>" + template.
-                replace(/\{kanji}/g, def.kanji).
-                replace("{on-yomi}", def.onyomi).
-                replace("{kun-yomi}", def.kunyomi).
-                replace("{nanori}", def.nanori).
-                replace("{meanings}", def.meanings) +
-                "</div>";
+            study_cards_html += generate_card_html(study_deck[i]);
         }
         $("#study-cards").html(study_cards_html);
+        for (var i = 0; i < study_deck.length; i++) {
+            load_notes(study_deck[i]);
+        }
+        activate_card_links();
         set_mode("#study-area");
     }
     else if (deck_builder) {  // Show deck builder
@@ -293,18 +309,9 @@ function update_display () {
     else {  // Show card
         if (deck[deck_i] != current) {
             current = deck[deck_i];
-            var def = dictionary[deck[deck_i]];
-            $("#links-wwwjdic-kanji").val(def.kanji);
-            $("#links-wiktionary").attr("href", "https://ja.wiktionary.org/wiki/" + def.kanji);
-            $("#links-tatoeba").attr("href", "http://tatoeba.org/eng/sentences/search?query=" + def.kanji + "&from=jpn&to=eng&orphans=&sort=random");
-            load_notes(def.kanji);
-            var content = $("#card-template").html().
-                replace(/\{kanji}/g, def.kanji).
-                replace("{on-yomi}", def.onyomi).
-                replace("{kun-yomi}", def.kunyomi).
-                replace("{nanori}", def.nanori).
-                replace("{meanings}", def.meanings);
-            $("#card-content").html(content);
+            $("#card-content").html(generate_card_html(deck[deck_i]));
+            load_notes(deck[deck_i]);
+            activate_card_links();
         }
          // Select which fields are visible
         if (!flipped) {  // front
