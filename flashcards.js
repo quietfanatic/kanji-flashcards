@@ -14,7 +14,6 @@ var old_correct = "";  // Keep these to make the user proud
 var flipped = false;  // Currently not saved in localStorage.  TODO: make it be?
 
 var show_tutorial = true;
-var study_mode = false;
 var study_deck = "";
 var deck_builder = false;
 var keyboard_tutorial = 0;
@@ -84,7 +83,7 @@ function draw () {  // As in draw a card, not as in draw a picture
 }
 
 function flip () {
-    if (deck_builder || study_mode || flipped) return;
+    if (deck_builder || flipped) return;
     flipped = true;
     if (keyboard_tutorial == 1) keyboard_tutorial = 2;
     update_display();
@@ -92,20 +91,9 @@ function flip () {
 
 function yes () {
     if (deck_builder) return;
-    if (!study_mode && !flipped) return true;
+    if (!flipped) return true;
     $("#yes").blur();
     if (keyboard_tutorial == 1) keyboard_tutorial = 2;
-    if (study_mode) {
-        if (correct.length == deck.length - 1) {
-            start_deck_builder();
-            return false;
-        }
-        save_notes(deck[correct.length]);
-        correct += deck[correct.length];
-        save_deck();
-        draw();
-        return false;
-    }
     save_notes(deck[correct.length + incorrect.length]);
     correct += deck[correct.length + incorrect.length];
     show_tutorial = false;
@@ -119,13 +107,6 @@ function no () {
     if (deck_builder) return;
     $("#no").blur();
     if (keyboard_tutorial == 1) keyboard_tutorial = 2;
-    if (study_mode) {
-        if (correct.length == 0) {
-            start_deck_builder();
-            return false;
-        }
-        return undo();
-    }
     if (!flipped) return true;
     save_notes(deck[correct.length + incorrect.length]);
     incorrect += deck[correct.length + incorrect.length];
@@ -326,25 +307,19 @@ function update_display () {
             $("#card-content").html(content);
         }
          // Select which fields are visible
-        if (study_mode) {
-            $("body").addClass("back front");
-            $("#yes").off("click").click(yes).text(deck_i == deck.length - 1 ? "◻" : "▷");
-            $("#no").off("click").click(no).text(deck_i == 0 ? "◻" : "◁");
-            $("#screen").off("click");
-        }
-        else if (!flipped) {  // front
+        if (!flipped) {  // front
             $("body").removeClass("back").addClass("front");
             $("#yes, #no").off("click");
             $("#screen").off("click").click(flip);
         }
         else {  // back
             $("body").removeClass("front").addClass("back");
-            $("#yes").off("click").click(yes).text("〇");
-            $("#no").off("click").click(no).text("✕");
+            $("#yes").off("click").click(yes)
+            $("#no").off("click").click(no)
             $("#screen").off("click");
         }
         set_mode("#card");
-        if (show_tutorial && !study_mode) {
+        if (show_tutorial) {
             if (!flipped) {
                 set_status("#status-tutorial-1");
             }
@@ -357,7 +332,7 @@ function update_display () {
             set_bottom_status("#bottom-status-keyboard");
         }
     }
-    if (deck_i != 0 && !study_mode) {
+    if (deck_i != 0) {
         var symbol = correct[correct.length-1] == deck[deck_i-1] ? "〇" : "✕";
         $("#undo").html("Undo " + symbol + " <span class=\"jp\">" + deck[deck_i-1] + "</span>")[0].disabled = false;
         $("#undo-label").removeClass("aclickable");
@@ -383,7 +358,6 @@ function save_deck () {
         localStorage.setItem("kanji-flashcards.correct", correct);
         localStorage.setItem("kanji-flashcards.incorrect", incorrect);
         localStorage.setItem("kanji-flashcards.old_correct", old_correct);
-        localStorage.setItem("kanji-flashcards.study_mode", study_mode);
         localStorage.setItem("kanji-flashcards.study_deck", study_deck);
         $("#delete-data").removeClass("visited");
     }
@@ -397,7 +371,7 @@ function load_deck () {
         correct = window.localStorage.getItem("kanji-flashcards.correct");
         incorrect = window.localStorage.getItem("kanji-flashcards.incorrect");
         old_correct = window.localStorage.getItem("kanji-flashcards.old_correct");
-        study_mode = window.localStorage.getItem("kanji-flashcards.study_mode") == "true";
+        window.localStorage.removeItem("kanji-flashcards.study_mode");
         study_deck = window.localStorage.getItem("kanji-flashcards.study_deck");
         if (!study_deck) study_deck = "";
          // Set up the deck builder how it was last time (more or less)
@@ -691,7 +665,6 @@ function initialize (data) {
         create_deck();
     });
     $("#deck-study").click(function(){
-        console.log("asdf");
         create_deck(true);
     });
     $("#study-done").click(study_done);
