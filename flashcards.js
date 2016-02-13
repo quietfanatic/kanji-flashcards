@@ -15,6 +15,7 @@ var flipped = false;  // Currently not saved in localStorage.  TODO: make it be?
 
 var show_tutorial = true;
 var study_mode = false;
+var study_deck = "";
 var deck_builder = false;
 var keyboard_tutorial = 0;
 var show_help = false;
@@ -24,20 +25,27 @@ var blackout = null;
 ///// Actions /////
 
 function create_deck (study, no_save) {
-    original_deck = "";
+    var new_deck = "";
      // Search deck builder for all selected kanji
     var selected = $(".grade-select > div.use");
     for (var i = 0; i < selected.length; i++) {
         if (selected[i].textContent in dictionary)
-            original_deck += selected[i].textContent;
+            new_deck += selected[i].textContent;
     }
-    deck = shuffle(original_deck.split("")).join("");
-    correct = "";
-    incorrect = "";
-    old_correct = "";
-    study_mode = study;
-    if (!no_save) save_deck();
-    draw();
+    if (study) {
+        study_deck = shuffle(new_deck.split("")).join("");
+        save_deck();
+        update_display();
+    }
+    else {
+        original_deck = new_deck;
+        deck = shuffle(new_deck.split("")).join("");
+        correct = "";
+        incorrect = "";
+        old_correct = "";
+        if (!no_save) save_deck();
+        draw();
+    }
 }
 
 function start_deck_builder () {
@@ -189,6 +197,12 @@ function export_deck () {
     $("#import-text").val(text);
 }
 
+function study_done () {
+    study_deck = "";
+    save_deck();
+    update_display();
+}
+
 
 ///// Display /////
 
@@ -226,25 +240,39 @@ function update_display () {
         }
     }
     var deck_i = correct.length + incorrect.length;
-    if (show_help) {
-        $(".show-help").text("Close help");
+    $(".show-help").text("Show Help");
+    if (study_deck) {  // Show study area
+        $("body").addClass("back front");
+        var template = $("#card-template").html();
+        var study_cards_html = "";
+        for (var i = 0; i < study_deck.length; i++) {
+            var def = dictionary[study_deck[i]];
+            study_cards_html += "<div>" + template.
+                replace("{kanji}", def.kanji).
+                replace("{on-yomi}", def.onyomi).
+                replace("{kun-yomi}", def.kunyomi).
+                replace("{nanori}", def.nanori).
+                replace("{meanings}", def.meanings) +
+                "</div>";
+        }
+        $("#study-cards").html(study_cards_html);
+        set_mode("#study-area");
     }
-    else {
-        $(".show-help").text("Show Help");
-    }
-    if (deck_builder) {  // Show deck builder
+    else if (deck_builder) {  // Show deck builder
         $("body").removeClass("back front");
         $("#yes, #no, #screen").off("click");
-        if (show_help) {
+        if (show_help) {  // Help can show together with deck builder
+            $(".show-help").text("Close help");
             set_mode("#deck-builder, #help");
         }
         else {
             set_mode("#deck-builder");
         }
     }
-    else if (show_help) {  // Help can show together with deck builder
+    else if (show_help) {  // Show help
         $("body").removeClass("back front");
         $("#yes, #no, #screen").off("click");
+        $(".show-help").text("Close help");
         set_mode("#help");
     }
     else if (deck_i == deck.length) {  // Show finished screen
@@ -351,6 +379,7 @@ function save_deck () {
         localStorage.setItem("kanji-flashcards.incorrect", incorrect);
         localStorage.setItem("kanji-flashcards.old_correct", old_correct);
         localStorage.setItem("kanji-flashcards.study_mode", study_mode);
+        localStorage.setItem("kanji-flashcards.study_deck", study_deck);
         $("#delete-data").removeClass("visited");
     }
 }
@@ -364,6 +393,8 @@ function load_deck () {
         incorrect = window.localStorage.getItem("kanji-flashcards.incorrect");
         old_correct = window.localStorage.getItem("kanji-flashcards.old_correct");
         study_mode = window.localStorage.getItem("kanji-flashcards.study_mode") == "true";
+        study_deck = window.localStorage.getItem("kanji-flashcards.study_deck");
+        if (!study_deck) study_deck = "";
          // Set up the deck builder how it was last time (more or less)
         var in_original_deck = {};
         for (var i = 0; i < original_deck.length; i++) {
@@ -655,9 +686,10 @@ function initialize (data) {
         create_deck();
     });
     $("#deck-study").click(function(){
-        stop_deck_builder();
+        console.log("asdf");
         create_deck(true);
     });
+    $("#study-done").click(study_done);
     $("#deck-cancel").click(stop_deck_builder);
     $("#import").click(import_deck);
     $("#export").click(export_deck);

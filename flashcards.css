@@ -65,12 +65,12 @@ input[type=checkbox] { vertical-align:middle; }
  /* Card */
 #card { width:32em; margin:auto; position:relative; z-index:3; }
 .kanji-outer { visibility:hidden; text-align:center; }
-.kanji { font-size:1000%; }
+#card .kanji { font-size:1000%; }
 .select-barrier { display:inline-block; width:0em; height:0em; overflow:hidden; }
-.card-field { padding:0.2em; font-size:200%; width:16em; }
-.card-field:empty { padding:0em; }
-.card-field.jp { word-spacing:0.5em; }
-.card-field.jp > span { white-space:pre; }
+#card .card-fields > div { padding:0.2em; font-size:200%; width:16em; }
+#card .card-fields > div:empty { padding:0em; }
+#card .card-fields .jp { word-spacing:0.5em; }
+.card-fields .jp > span { white-space:pre; }
 .on-yomi { display:none; }
 .kun-yomi { display:none; }
 .nanori { display:none; }
@@ -107,6 +107,16 @@ input[type=checkbox] { vertical-align:middle; }
 #correct, #incorrect, #old-correct { margin-left:0.4em; margin-right:0.4em; margin-top:0.2em; margin-bottom:0.2em; font-size:150%; letter-spacing:0.1em; }
 #old-correct { padding-top:0.2em; border-top:1px solid; }
 #old-correct:empty { border-top:none; }
+ /* Study area */
+#study-area { width:32em; margin-top:0; margin-left:auto; margin-right:auto; text-align:center; }
+#study-area > label { display:inline-block; padding:1em; }
+#study-area > label > button { min-width:5em; height:2em; font-size:100%; }
+#study-cards { display:table; text-align:left; }
+#study-cards > div { display:table-row; }
+#study-cards .kanji-outer { display:table-cell; font-size:400%; vertical-align:top;}
+#study-cards .card-fields { display:table-cell; font-size:120%; vertical-align:top; padding-bottom:0.5em; }
+#study-cards .card-fields > div { margin-right: 1em; }
+#study-cards .card-fields .jp { word-spacing:0.3em; }
  /* Deck Builder */
 #deck-builder { width:32em; margin-top:0; margin-left:auto; margin-right:auto; text-align:center; cursor:auto; }
 #deck-builder > label { display:inline-block; padding:1em; }
@@ -148,5 +158,5 @@ input[type=checkbox] { vertical-align:middle; }
 #screen-left, #screen-right { display:block; position:fixed; top:16em; bottom:0; width:50%; z-index:2; }
 #screen-left { left:0; }
 #screen-right { right:0; }
-.front #screen { display:block; }
-.back #screen-areas { display:block; }
+.front #screen, .back #screen-areas { display:block; }
+.front.back #screen, .front.back #screen-areas { display:none; }
