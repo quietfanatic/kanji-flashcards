@@ -75,7 +75,7 @@ input[type=checkbox] { vertical-align:middle; }
 .kun-yomi { display:none; }
 .nanori { display:none; }
 .meanings { display:none; }
-#notes { display:none; margin-left:auto; margin-right:auto; margin-top:0.5em; margin-bottom:0.5em; width:16em; resize:both; }
+.notes { display:none; margin-left:auto; margin-right:auto; margin-top:0.5em; margin-bottom:0.5em; width:16em; resize:both; }
 #links { display:none; position:relative; z-index:5; width:32em; margin:auto; cursor:auto; }
 #links form { display:inline; }
 #links a { display:inline-block; padding:0.5em; cursor:pointer; }
@@ -117,6 +117,8 @@ input[type=checkbox] { vertical-align:middle; }
 #study-cards .card-fields { display:table-cell; font-size:120%; vertical-align:top; padding-bottom:0.5em; }
 #study-cards .card-fields > div { margin-right: 1em; }
 #study-cards .card-fields .jp { word-spacing:0.3em; }
+.front-notes.front #study-cards .notes { display:table-cell; width:8em; }
+.back-notes.back #study-cards .notes { display:table-cell; width:8em; }
  /* Deck Builder */
 #deck-builder { width:32em; margin-top:0; margin-left:auto; margin-right:auto; text-align:center; cursor:auto; }
 #deck-builder > label { display:inline-block; padding:1em; }

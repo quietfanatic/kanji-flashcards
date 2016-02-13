@@ -82,8 +82,6 @@
         <button id="no">✕</button> <button id="yes">〇</button>
     </div>
     <div id="card-content"></div>
-     <!-- Yes we are using rows for the height and CSS for the width.  Deal. -->
-    <textarea id="notes" rows="2" spellcheck="false"></textarea>
     <div id="links">
         <form id="links-wwwjdic" action="http://www.edrdg.org/cgi-bin/wwwjdic/wwwjdic?1D" method="POST" target="_blank">
             <input type="hidden" name="kanjsel" value="X" />
@@ -102,6 +100,8 @@
         <div class="nanori jp">{nanori}</div>
         <div class="meanings">{meanings}</div>
     </div>
+     <!-- Yes we are using rows for the height and CSS for the width.  Deal. -->
+    <textarea id="notes-{kanji}" class="notes" rows="2" spellcheck="false"></textarea>
 </div>
 <div id="bottom-status" class="mode hidden">
     <div id="bottom-status-click" class="hidden">

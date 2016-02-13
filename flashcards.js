@@ -393,7 +393,7 @@ function load_deck () {
 }
 function save_notes (kanji) {
     if (window.localStorage) {
-        if ($("#notes").val().length > 0) {
+        if ($("#notes-"+kanji).val().length > 0) {
             window.localStorage.setItem("kanji-flashcards.notes." + kanji, $("#notes").val());
         }
         else {
@@ -404,8 +404,8 @@ function save_notes (kanji) {
 function load_notes (kanji) {
     if (window.localStorage) {
         var notes = window.localStorage.getItem("kanji-flashcards.notes." + kanji);
-        if (notes) $("#notes").val(notes);
-        else $("#notes").val("");
+        if (notes) $("#notes-"+kanji).val(notes);
+        else $("#notes-"+kanji).val("");
     }
 }
 function delete_data () {
