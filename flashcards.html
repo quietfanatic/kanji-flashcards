@@ -70,6 +70,12 @@
     <noscript>
     This page requires javascript to do anything remotely interesting.
     </noscript>
+    <span id="status-start">Setting up (if you actually see this something probably went wrong).</span>
+    <span id="status-loading" class="hidden">Loading dictionary...</span>
+    <span id="status-failed" class="hidden">Failed to load dictionary.</span>
+    <span id="status-tutorial-1" class="hidden">Make a guess and tap the screen to check the answer.</span>
+    <span id="status-tutorial-2" class="hidden">Was your guess correct?  Tap a button to go to the next card.</span>
+    <span id="status-finished" class="jp hidden">おつかれさまでした！</span>
 </div>
 <div id="card" class="hidden">
     <div id="buttons" class="hidden">
@@ -93,10 +99,19 @@
     </div>
 </div>
 <div id="bottom-status" class="hidden">
-    (Or you can tap on the left or right down here.)<br>
-    <span class="bottom-symbol">✕</span>
-    <span id="bottom-divider"></span>
-    <span class="bottom-symbol">〇</span>
+    <div id="bottom-status-click" class="hidden">
+        (Or you can tap on the left or right down here.)<br />
+        <span class="bottom-symbol">✕</span>
+        <span id="bottom-divider"></span>
+        <span class="bottom-symbol">〇</span>
+    </div>
+    <div id="bottom-status-keyboard" class="hidden">
+        -- Keyboard Shortcuts --<br />
+        Space, Enter : Flip card<br />
+        C, Y, O : Correct<br />
+        E, N, X : Incorrect<br />
+        Backspace : Undo
+    </div>
 </div>
 <div id="finished" class="hidden">
     <label id="continue-label"><button id="continue">Continue</button></label>

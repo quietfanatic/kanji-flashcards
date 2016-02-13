@@ -195,7 +195,18 @@ function export_deck () {
  // For change-optimization only
 var current = "";
 
+function set_status (id) {
+    $("#status > *").addClass("hidden");
+    $(id).removeClass("hidden");
+    $("#status").removeClass("hidden");
+}
+function set_bottom_status (id) {
+    $("#bottom-status > *").addClass("hidden");
+    $(id).removeClass("hidden");
+    $("#bottom-status").removeClass("hidden");
+}
 function update_display () {
+     // Show/hide front and back elements
     var show_checks = $("#settings-show input");
     for (var i = 0; i < show_checks.length; i++) {
         if (show_checks[i].checked) {
@@ -229,7 +240,7 @@ function update_display () {
         $("#card, #deck-builder, #bottom-status").addClass("hidden");
         $("body").removeClass("back front");
         $("#yes, #no, #screen").off("click");
-        $("#status").html("<span class=\"jp\">おつかれさまでした！</span>").removeClass("hidden");
+        set_status("#status-finished");
         $("#incorrect-label").text("✕ " + incorrect.length);
         $("#incorrect").text(incorrect);
         var correct_count = "〇 " + correct.length;
@@ -273,19 +284,19 @@ function update_display () {
         if (show_tutorial && !study_mode) {
             if (!flipped) {
                 $("#bottom-status").addClass("hidden");
-                $("#status").text("Make a guess and tap the screen to check the answer.").removeClass("hidden");
+                set_status("#status-tutorial-1");
             }
             else {
-                $("#status").text("Was your guess correct?  Tap a button to go to the next card.").removeClass("hidden");
-                $("#bottom-status").removeClass("hidden");
+                set_status("#status-tutorial-2");
+                set_bottom_status("#bottom-status-click");
             }
         }
         else if (keyboard_tutorial == 1) {
-            $("#status").text("").addClass("hidden");
-            $("#bottom-status").html("-- Keyboard Shortcuts --<br>Space, Enter : Flip card<br>C, Y, O : Correct<br>E, N, X : Incorrect<br>Backspace : Undo").removeClass("hidden");
+            $("#status").addClass("hidden");
+            set_bottom_status("#bottom-status-keyboard");
         }
         else {
-            $("#status, #bottom-status").text("").addClass("hidden");
+            $("#status, #bottom-status").addClass("hidden");
         }
          // Select which fields are visible
         if (study_mode) {
@@ -488,21 +499,21 @@ function update_style () {
 $(document).ready(function(){
     load_settings();
     update_style();
-    $("#status").text("Loading dictionary...");
+    set_status("#status-loading");
     $.ajax({
         url: "dictionary",
         mimeType: "text/plain; charset=UTF-8",
         dataType: "text",
         success: initialize,
         error: function (jqXHR, stat, mess) {
-            $("#status").text("Failed to load dictionary: " + stat + "; " + mess);
+            $("#status-failed").text("Failed to load dictionary: " + stat + "; " + mess);
+            set_status("#status_failed");
         }
     });
 });
 
 function initialize (data) {
      // Load dictionary
-    $("#status").text("Initializing dictionary...");
     var matches = data.match(/..*/g);
     for (var i = 0; i < matches.length; i++) {
         var line = matches[i];
@@ -680,7 +691,7 @@ function initialize (data) {
      // Don't react to keypresses while typing other places
     $("#control-body, #notes, #deck-builder").keydown(function(event){ event.stopPropagation(); });
     load_deck();
-    $("#status").text("Everything's ready.").addClass("hidden");
+    $("#status").addClass("hidden");
     draw();
 }
 
