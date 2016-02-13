@@ -197,6 +197,11 @@ function export_deck () {
     $("#import-text").val(text);
 }
 
+function finished_study () {
+    study_deck = shuffle(incorrect.split("")).join("");
+    save_deck();
+    update_display();
+}
 function study_done () {
     study_deck = "";
     save_deck();
@@ -676,7 +681,7 @@ function initialize (data) {
     $("#new").click(start_deck_builder);
     $("#undo").click(undo);
     $("#continue").click(continue_);
-    $("#start-over").click(start_over);
+    $("#finished-study").click(finished_study);
     $("#finished-new").click(start_deck_builder);
     $("#settings-show input").change(function(){ save_settings(); update_display(); });
     $("#blackout-delay").change(function(){ save_settings(); });
