@@ -215,25 +215,19 @@ function update_display () {
         $(".show-help").text("Show Help");
     }
     if (deck_builder) {  // Show deck builder
-        $("#card, #finished").addClass("hidden");
-        $("#buttons, #screen-areas").addClass("hidden");
-        $("#screen").addClass("hidden");
+        $("#card, #finished, #status, #bottom-status").addClass("hidden");
+        $("body").removeClass("back front");
         $("#yes, #no, #screen").off("click");
-        $("#status, #bottom-status").addClass("hidden");
         $("#deck-builder").removeClass("hidden");
     }
     else if (show_help) {  // Help can show together with deck builder
-        $("#card, #finished").addClass("hidden");
-        $("#buttons, #screen-areas").addClass("hidden");
-        $("#screen").addClass("hidden");
+        $("#card, #finished, #status, #bottom-status").addClass("hidden");
+        $("body").removeClass("back front");
         $("#yes, #no, #screen").off("click");
-        $("#status, #bottom-status").addClass("hidden");
     }
     else if (deck_i == deck.length) {  // Show finished screen
         $("#card, #deck-builder, #bottom-status").addClass("hidden");
-        $("#finished").removeClass("hidden");
-        $("#buttons, #screen-areas").addClass("hidden");
-        $("#screen").addClass("hidden");
+        $("body").removeClass("back front");
         $("#yes, #no, #screen").off("click");
         $("#status").html("<span class=\"jp\">おつかれさまでした！</span>").removeClass("hidden");
         $("#incorrect-label").text("✕ " + incorrect.length);
@@ -251,9 +245,11 @@ function update_display () {
             $("#continue")[0].disabled = false;
             $("#continue-label").removeClass("aclickable");
         }
+        $("#finished").removeClass("hidden");
     }
     else if (blackout) {
         $("#finished, #deck-builder, #card, #status, #bottom-status").addClass("hidden");
+        $("body").removeClass("back front");
         setTimeout(function(){
             blackout = false;
             update_display();
@@ -261,7 +257,6 @@ function update_display () {
     }
     else {  // Show card
         $("#finished, #deck-builder").addClass("hidden");
-        $("#card").removeClass("hidden");
         if (deck[deck_i] != current) {
             current = deck[deck_i];
             var def = dictionary[deck[deck_i]];
@@ -277,8 +272,8 @@ function update_display () {
         }
         if (show_tutorial && !study_mode) {
             if (!flipped) {
-                $("#status").text("Make a guess and tap the screen to check the answer.").removeClass("hidden");
                 $("#bottom-status").addClass("hidden");
+                $("#status").text("Make a guess and tap the screen to check the answer.").removeClass("hidden");
             }
             else {
                 $("#status").text("Was your guess correct?  Tap a button to go to the next card.").removeClass("hidden");
@@ -294,25 +289,23 @@ function update_display () {
         }
          // Select which fields are visible
         if (study_mode) {
-            $("#card").addClass("back").addClass("front");
-            $("#buttons, #screen-areas").removeClass("hidden");
+            $("body").addClass("back front");
             $("#yes").off("click").click(yes).text(deck_i == deck.length - 1 ? "◻" : "▷");
             $("#no").off("click").click(no).text(deck_i == 0 ? "◻" : "◁");
-            $("#screen").off("click").addClass("hidden");
+            $("#screen").off("click");
         }
         else if (!flipped) {  // front
-            $("#card").removeClass("back").addClass("front");
-            $("#buttons, #screen-areas").addClass("hidden");
+            $("body").removeClass("back").addClass("front");
             $("#yes, #no").off("click");
-            $("#screen").off("click").click(flip).removeClass("hidden");
+            $("#screen").off("click").click(flip);
         }
         else {  // back
-            $("#card").removeClass("front").addClass("back");
-            $("#buttons, #screen-areas").removeClass("hidden");
+            $("body").removeClass("front").addClass("back");
             $("#yes").off("click").click(yes).text("〇");
             $("#no").off("click").click(no).text("✕");
-            $("#screen").off("click").addClass("hidden");
+            $("#screen").off("click");
         }
+        $("#card").removeClass("hidden");
     }
     if (deck_i != 0 && !study_mode) {
         var symbol = correct[correct.length-1] == deck[deck_i-1] ? "〇" : "✕";
