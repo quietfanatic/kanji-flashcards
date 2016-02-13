@@ -234,7 +234,7 @@ function update_display () {
         for (var i = 0; i < study_deck.length; i++) {
             var def = dictionary[study_deck[i]];
             study_cards_html += "<div>" + template.
-                replace("{kanji}", def.kanji).
+                replace(/\{kanji}/g, def.kanji).
                 replace("{on-yomi}", def.onyomi).
                 replace("{kun-yomi}", def.kunyomi).
                 replace("{nanori}", def.nanori).
@@ -299,7 +299,7 @@ function update_display () {
             $("#links-tatoeba").attr("href", "http://tatoeba.org/eng/sentences/search?query=" + def.kanji + "&from=jpn&to=eng&orphans=&sort=random");
             load_notes(def.kanji);
             var content = $("#card-template").html().
-                replace("{kanji}", def.kanji).
+                replace(/\{kanji}/g, def.kanji).
                 replace("{on-yomi}", def.onyomi).
                 replace("{kun-yomi}", def.kunyomi).
                 replace("{nanori}", def.nanori).
