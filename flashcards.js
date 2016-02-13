@@ -195,6 +195,10 @@ function export_deck () {
  // For change-optimization only
 var current = "";
 
+function set_mode (id) {
+    $(".mode").addClass("hidden");
+    $(id).removeClass("hidden");
+}
 function set_status (id) {
     $("#status > *").addClass("hidden");
     $(id).removeClass("hidden");
@@ -218,29 +222,29 @@ function update_display () {
     }
     var deck_i = correct.length + incorrect.length;
     if (show_help) {
-        $("#help").removeClass("hidden");
         $(".show-help").text("Close help");
     }
     else {
-        $("#help").addClass("hidden");
         $(".show-help").text("Show Help");
     }
     if (deck_builder) {  // Show deck builder
-        $("#card, #finished, #status, #bottom-status").addClass("hidden");
         $("body").removeClass("back front");
         $("#yes, #no, #screen").off("click");
-        $("#deck-builder").removeClass("hidden");
+        if (show_help) {
+            set_mode("#deck-builder, #help");
+        }
+        else {
+            set_mode("#deck-builder");
+        }
     }
     else if (show_help) {  // Help can show together with deck builder
-        $("#card, #finished, #status, #bottom-status").addClass("hidden");
         $("body").removeClass("back front");
         $("#yes, #no, #screen").off("click");
+        set_mode("#help");
     }
     else if (deck_i == deck.length) {  // Show finished screen
-        $("#card, #deck-builder, #bottom-status").addClass("hidden");
         $("body").removeClass("back front");
         $("#yes, #no, #screen").off("click");
-        set_status("#status-finished");
         $("#incorrect-label").text("✕ " + incorrect.length);
         $("#incorrect").text(incorrect);
         var correct_count = "〇 " + correct.length;
@@ -256,18 +260,18 @@ function update_display () {
             $("#continue")[0].disabled = false;
             $("#continue-label").removeClass("aclickable");
         }
-        $("#finished").removeClass("hidden");
+        set_mode("#finished");
+        set_status("#status-finished");
     }
     else if (blackout) {
-        $("#finished, #deck-builder, #card, #status, #bottom-status").addClass("hidden");
         $("body").removeClass("back front");
+        set_mode("");
         setTimeout(function(){
             blackout = false;
             update_display();
         }, +$("#blackout-delay").val() * 1000);
     }
     else {  // Show card
-        $("#finished, #deck-builder").addClass("hidden");
         if (deck[deck_i] != current) {
             current = deck[deck_i];
             var def = dictionary[deck[deck_i]];
@@ -280,23 +284,6 @@ function update_display () {
             $("#nanori").html(def.nanori);
             $("#meanings").html(def.meanings);
             load_notes(def.kanji);
-        }
-        if (show_tutorial && !study_mode) {
-            if (!flipped) {
-                $("#bottom-status").addClass("hidden");
-                set_status("#status-tutorial-1");
-            }
-            else {
-                set_status("#status-tutorial-2");
-                set_bottom_status("#bottom-status-click");
-            }
-        }
-        else if (keyboard_tutorial == 1) {
-            $("#status").addClass("hidden");
-            set_bottom_status("#bottom-status-keyboard");
-        }
-        else {
-            $("#status, #bottom-status").addClass("hidden");
         }
          // Select which fields are visible
         if (study_mode) {
@@ -316,7 +303,19 @@ function update_display () {
             $("#no").off("click").click(no).text("✕");
             $("#screen").off("click");
         }
-        $("#card").removeClass("hidden");
+        set_mode("#card");
+        if (show_tutorial && !study_mode) {
+            if (!flipped) {
+                set_status("#status-tutorial-1");
+            }
+            else {
+                set_status("#status-tutorial-2");
+                set_bottom_status("#bottom-status-click");
+            }
+        }
+        else if (keyboard_tutorial == 1) {
+            set_bottom_status("#bottom-status-keyboard");
+        }
     }
     if (deck_i != 0 && !study_mode) {
         var symbol = correct[correct.length-1] == deck[deck_i-1] ? "〇" : "✕";

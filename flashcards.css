@@ -5,7 +5,7 @@
     3:card, status
     4:screen
     5:control, notes, links, help
- */
+ */  /* TODO?: get notes and links back into their own stacking context */
 
  /* Wrapper */
 .theme-paper { background-color:#ffffff; color:#000000; font-family:"Georgia", "Droid Serif", "Bitstream Charter", serif; }
