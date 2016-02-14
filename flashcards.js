@@ -209,7 +209,8 @@ function generate_card_html (kanji) {
         replace(/\{href}/g, "href") +
         "</div>";
 }
-function activate_card_links () {
+function activate_cards () {
+    $(".notes").keydown(function(e){e.stopPropagation();});
     $(".links-wwwjdic").click(click_wwwjdic);
 }
 
@@ -259,7 +260,7 @@ function update_display () {
         for (var i = 0; i < study_deck.length; i++) {
             load_notes(study_deck[i]);
         }
-        activate_card_links();
+        activate_cards();
         set_mode("#study-area");
     }
     else if (deck_builder) {  // Show deck builder
@@ -313,7 +314,7 @@ function update_display () {
             current = deck[deck_i];
             $("#card-content").html(generate_card_html(deck[deck_i]));
             load_notes(deck[deck_i]);
-            activate_card_links();
+            activate_cards();
         }
          // Select which fields are visible
         if (!flipped) {  // front
@@ -660,7 +661,6 @@ function initialize (data) {
      // Don't set up event handlers on screen regions yet.
      // Wire up everything in the settings
     $(".show-help").click(toggle_help);
-    $("#deck-builder").click(function(event){ event.stopPropagation(); });
     $("#new").click(start_deck_builder);
     $("#undo").click(undo);
     $("#continue").click(continue_);
