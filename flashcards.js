@@ -192,7 +192,9 @@ function study_done () {
 ///// Display /////
 
 function click_wwwjdic (event) {
-    $("#wwwjdic-kanji").val(event.target.getAttribute("data-kanji"));
+    var kanji = event.delegateTarget.getAttribute("data-kanji");
+    console.log("Looking up "+kanji);
+    $("#wwwjdic-kanji").val(kanji);
     $("#wwwjdic-form").submit();
 }
 function generate_card_html (kanji) {
