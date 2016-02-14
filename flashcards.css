@@ -116,12 +116,11 @@ input[type=checkbox] { vertical-align:middle; }
 #study-cards { display:table; text-align:left; table-layout:fixed; }
 #study-cards > div { display:table-row; }
 #study-cards .kanji-outer { display:table-cell; font-size:400%; vertical-align:top;}
-#study-cards .card-fields { display:table-cell; font-size:120%; vertical-align:top; padding-bottom:0.5em; width:20em; }
-#study-cards .card-fields > div { margin-right:1em; }
+#study-cards .card-fields { display:table-cell; font-size:120%; vertical-align:top; padding-bottom:0.5em; width:30em; }
 #study-cards .card-fields .jp { word-spacing:0.3em; }
 .front-notes.front #study-cards .notes, .back-notes.back #study-cards .notes { display:table-cell; width:8em; }
-.front-links.front #study-cards .links, .back-links.back #study-cards .links { display:table-cell; width:1em; vertical-align:top; }
-#study-cards .links a { display:inline-block; padding:0.1em; padding-left:0.6em; }
+.front-links.front #study-cards .links, .back-links.back #study-cards .links { float:right; }
+#study-cards .links a { display:inline-block; padding:0.3em; }
 #study-cards .links img { width:16px; height:16px; }
  /* Deck Builder */
 #deck-builder { width:32em; margin-top:0; margin-left:auto; margin-right:auto; text-align:center; cursor:auto; }

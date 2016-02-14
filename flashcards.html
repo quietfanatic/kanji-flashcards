@@ -99,6 +99,22 @@
         <a {href}="http://tatoeba.org/eng/sentences/search?query={kanji}&from=jpn&to=eng&orphans=&sort=random" target="_blank" title="Tatoeba example sentences"><img src="http://tatoeba.org/favicon.ico" alt="[Tatoeba]"></a>
     </div>
 </div>
+<div id="study-card-template" class="hidden">
+    <div class="kanji-outer jp"><span class="select-barrier">　</span><span class="kanji">{kanji}</span><span class="select-barrier">　</span></div>
+    <div class="card-fields">
+        <div class="links">
+            <a class="links-wwwjdic" data-kanji="{kanji}" title="WWWJDIC Kanji entry"><img src="http://nihongo.monash.edu/wwwjdic.ico" alt="[WWWJDIC]"></a>
+            <a {href}="https://ja.wiktionary.org/wiki/{kanji}" target="_blank" title="Wiktionary page"><img src="https://ja.wiktionary.org/static/favicon/piece.ico" alt="[Wiktionary]"></a>
+            <a {href}="http://tatoeba.org/eng/sentences/search?query={kanji}&from=jpn&to=eng&orphans=&sort=random" target="_blank" title="Tatoeba example sentences"><img src="http://tatoeba.org/favicon.ico" alt="[Tatoeba]"></a>
+        </div>
+        <div class="on-yomi jp">{on-yomi}</div>
+        <div class="kun-yomi jp">{kun-yomi}</div>
+        <div class="nanori jp">{nanori}</div>
+        <div class="meanings">{meanings}</div>
+    </div>
+     <!-- Yes we are using rows for the height and CSS for the width.  Deal. -->
+    <textarea id="notes-{kanji}" class="notes" rows="2" spellcheck="false"></textarea>
+</div>
 <form id="wwwjdic-form" class="hidden" action="http://www.edrdg.org/cgi-bin/wwwjdic/wwwjdic?1D" method="POST" target="_blank">
     <input type="hidden" name="kanjsel" value="X" />
     <input type="hidden" id="wwwjdic-kanji" name="ksrchkey" />

@@ -197,9 +197,8 @@ function click_wwwjdic (event) {
     $("#wwwjdic-kanji").val(kanji);
     $("#wwwjdic-form").submit();
 }
-function generate_card_html (kanji) {
+function generate_card_html (kanji, template) {
     var def = dictionary[kanji];
-    var template = $("#card-template").html();
     return "<div>" + template.
         replace(/\{kanji}/g, def.kanji).
         replace("{on-yomi}", def.onyomi).
@@ -254,7 +253,7 @@ function update_display () {
         var template = $("#card-template").html();
         var study_cards_html = "";
         for (var i = 0; i < study_deck.length; i++) {
-            study_cards_html += generate_card_html(study_deck[i]);
+            study_cards_html += generate_card_html(study_deck[i], $("#study-card-template").html());
         }
         $("#study-cards").html(study_cards_html);
         for (var i = 0; i < study_deck.length; i++) {
@@ -312,7 +311,7 @@ function update_display () {
     else {  // Show card
         if (deck[deck_i] != current) {
             current = deck[deck_i];
-            $("#card-content").html(generate_card_html(deck[deck_i]));
+            $("#card-content").html(generate_card_html(deck[deck_i], $("#card-template").html()));
             load_notes(deck[deck_i]);
             activate_cards();
         }
