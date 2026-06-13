@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=530" />
 <link rel="stylesheet" href="flashcards.css" />
 
-<script src="http://code.jquery.com/jquery-1.11.1.min.js"></script>
+<script src="//code.jquery.com/jquery-4.0.0.min.js"></script>
 <script src="flashcards.js"></script>
 
 </head>
@@ -62,7 +62,7 @@
             </div>
         </div>
         <div id="acknowledgements">
-            This app uses the <a href="http://www.csse.monash.edu.au/~jwb/kanjidic.html">KANJIDIC</a> dictionary file, which is the property of the <a href="http://www.edrdg.org/">Electronic Dictionary Research and Development Group</a>, and is used in conformance with the Group's <a href="http://www.edrdg.org/edrdg/licence.html">licence</a>.
+            This app uses the <a href="//www.csse.monash.edu.au/~jwb/kanjidic.html">KANJIDIC</a> dictionary file, which is the property of the <a href="//www.edrdg.org/">Electronic Dictionary Research and Development Group</a>, and is used in conformance with the Group's <a href="//www.edrdg.org/edrdg/licence.html">licence</a>.
         </div>
     </div>
 </div>
@@ -94,18 +94,18 @@
      <!-- Yes we are using rows for the height and CSS for the width.  Deal. -->
     <textarea id="notes-{kanji}" class="notes" rows="2" spellcheck="false"></textarea>
     <div class="links">
-        <a class="links-wwwjdic" data-kanji="{kanji}" title="WWWJDIC Kanji entry"><img src="http://nihongo.monash.edu/wwwjdic.ico" alt="[WWWJDIC]"></a>
-        <a {href}="https://ja.wiktionary.org/wiki/{kanji}" target="_blank" title="Wiktionary page"><img src="https://ja.wiktionary.org/static/favicon/piece.ico" alt="[Wiktionary]"></a>
-        <a {href}="http://tatoeba.org/eng/sentences/search?query={kanji}&from=jpn&to=eng&orphans=&sort=random" target="_blank" title="Tatoeba example sentences"><img src="http://tatoeba.org/favicon.ico" alt="[Tatoeba]"></a>
+        <a class="links-wwwjdic" data-kanji="{kanji}" title="WWWJDIC Kanji entry"><img src="//nihongo.monash.edu/wwwjdic.ico" alt="[WWWJDIC]"></a>
+        <a {href}="//ja.wiktionary.org/wiki/{kanji}" target="_blank" title="Wiktionary page"><img src="//ja.wiktionary.org/static/favicon/piece.ico" alt="[Wiktionary]"></a>
+        <a {href}="//tatoeba.org/eng/sentences/search?query={kanji}&from=jpn&to=eng&orphans=&sort=random" target="_blank" title="Tatoeba example sentences"><img src="//tatoeba.org/favicon.ico" alt="[Tatoeba]"></a>
     </div>
 </div>
 <div id="study-card-template" class="hidden">
     <div class="kanji-outer jp"><span class="select-barrier">　</span><span class="kanji">{kanji}</span><span class="select-barrier">　</span></div>
     <div class="card-fields">
         <div class="links">
-            <a class="links-wwwjdic" data-kanji="{kanji}" title="WWWJDIC Kanji entry"><img src="http://nihongo.monash.edu/wwwjdic.ico" alt="[WWWJDIC]"></a>
-            <a {href}="https://ja.wiktionary.org/wiki/{kanji}" target="_blank" title="Wiktionary page"><img src="https://ja.wiktionary.org/static/favicon/piece.ico" alt="[Wiktionary]"></a>
-            <a {href}="http://tatoeba.org/eng/sentences/search?query={kanji}&from=jpn&to=eng&orphans=&sort=random" target="_blank" title="Tatoeba example sentences"><img src="http://tatoeba.org/favicon.ico" alt="[Tatoeba]"></a>
+            <a class="links-wwwjdic" data-kanji="{kanji}" title="WWWJDIC Kanji entry"><img src="//nihongo.monash.edu/wwwjdic.ico" alt="[WWWJDIC]"></a>
+            <a {href}="//ja.wiktionary.org/wiki/{kanji}" target="_blank" title="Wiktionary page"><img src="//ja.wiktionary.org/static/favicon/piece.ico" alt="[Wiktionary]"></a>
+            <a {href}="//tatoeba.org/eng/sentences/search?query={kanji}&from=jpn&to=eng&orphans=&sort=random" target="_blank" title="Tatoeba example sentences"><img src="//tatoeba.org/favicon.ico" alt="[Tatoeba]"></a>
         </div>
         <div class="on-yomi jp">{on-yomi}</div>
         <div class="kun-yomi jp">{kun-yomi}</div>
@@ -115,7 +115,7 @@
      <!-- Yes we are using rows for the height and CSS for the width.  Deal. -->
     <textarea id="notes-{kanji}" class="notes" rows="2" spellcheck="false"></textarea>
 </div>
-<form id="wwwjdic-form" class="hidden" action="http://www.edrdg.org/cgi-bin/wwwjdic/wwwjdic?1D" method="POST" target="_blank">
+<form id="wwwjdic-form" class="hidden" action="//www.edrdg.org/cgi-bin/wwwjdic/wwwjdic?1D" method="POST" target="_blank">
     <input type="hidden" name="kanjsel" value="X" />
     <input type="hidden" id="wwwjdic-kanji" name="ksrchkey" />
 </form>
@@ -218,7 +218,7 @@
     <li>Nanori — pronunciations that are used in names.</li>
     <li>English meanings — approximate meanings of the character in English.  The actual meaning can vary depending on context.  For hiragana and katakana this shows the pronunciation of the kana in latin letters.</li>
     <li>Custom notes — a text box that you can write arbitrary notes into.  It is different for every card, and if you come back to the same card you'll see the same notes.  You can use this to record mnemonics you like or words containing the character.</li>
-    <li>Extra links — a few useful links to external sites for each kanji.  Linked websites are <a href="http://www.edrdg.org/cgi-bin/wwwjdic/wwwjdic?1C" title="WWWJDIC: Word Search">WWWJDIC (English)</a>, <a href="https://ja.wiktionary.org/" title="Wiktionary">Wiktionary (Japanese)</a>, and <a href="http://tatoeba.org/eng/" title="Tatoeba: Collection of sentences and translations">Tatoeba (multi-language example sentences)</a>.</li>
+    <li>Extra links — a few useful links to external sites for each kanji.  Linked websites are <a href="//www.edrdg.org/cgi-bin/wwwjdic/wwwjdic?1C" title="WWWJDIC: Word Search">WWWJDIC (English)</a>, <a href="//ja.wiktionary.org/" title="Wiktionary">Wiktionary (Japanese)</a>, and <a href="//tatoeba.org/eng/" title="Tatoeba: Collection of sentences and translations">Tatoeba (multi-language example sentences)</a>.</li>
 </ul>
 <p>Below those checkboxes, you can set the amount of time to blank the screen between cards.  This feature is available to help prevent crosswiring of memories from one card to another.  Set it according to how persistent your sensory memory is.</p>
 <p>Finally, at the bottom are two select boxes where you can change the color theme of the webpage or the font style used to display Japanese text.  The Gothic font is more like solid lines and the Mincho font is more like brush strokes.  Some devices, especially mobile devices, may not have a Mincho font installed.</p>
@@ -226,7 +226,7 @@
 <p>If you press the "New Deck..." button, you will open the deck builder, where you can select which kanji you want to practive.  The deck builder is divided into sections.  You can select or deselect entire sections, or you can open up sections and select individual kanji within them.
 <ul><li>Hiragana and katakana — the syllabary alphabets.  You'll need to know these to learn the pronunciation of kanji.  Voiced, semi-voiced, and small variants are not included.</li>
     <li>Kyouiku 1-6 — the jouyou kanji taught in Japanese elementary schools in grades one through six.</li>
-    <li>Jouyou 7-12 — the rest of the jouyou kanji which are taught in secondary schools.  There is no standardized ordering for these, so in this app they are ordered by how often they appear in a set of example sentences known as the <a href="http://www.edrdg.org/wiki/index.php/Tanaka_Corpus" title="Tanaka Corpus - EDRDG Wiki">Tanaka Corpus</a>.</li>
+    <li>Jouyou 7-12 — the rest of the jouyou kanji which are taught in secondary schools.  There is no standardized ordering for these, so in this app they are ordered by how often they appear in a set of example sentences known as the <a href="//www.edrdg.org/wiki/index.php/Tanaka_Corpus" title="Tanaka Corpus - EDRDG Wiki">Tanaka Corpus</a>.</li>
     <li>Import — This section contains a text box you can use to save or load decks.  If you press the "Export" button, all the kanji selected in the sections above will be written into the text box, so you can copy and paste them somewhere else.  If you paste something into the text box and the press the "Import" button, then all the jouyou kanji and kana in the text box will be compiled into a new deck for you, which you can then edit.  You can use this to save and restore favorite decks, or you can paste an article or story into the box to get all the characters from it.  Non-japanese text and non-jouyou kanji will be ignored.</li>
 </ul>
 <p>Finally, there are three buttons at the top of the deck builder screen.  If you press "Cancel", you'll exit the deck builder and go back to where you were before.  If you press "Start", you'll start practicing with the deck of kanji you've selected.  If you press "Study", you'll see a detailed list of the selected kanji.</p>
